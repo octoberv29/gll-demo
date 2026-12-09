@@ -2,7 +2,7 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kusto Logistics — демо кабинета 4PL</title>
+<title>Демо Логистик — демо кабинета 4PL</title>
 <script>
 // dc-runtime loads React from unpkg unless this map points it at a local copy
 window.__resources = {
@@ -1009,7 +1009,7 @@ button,input,select{color:inherit;font:inherit;}
   .strip-group,.strip-group:first-child{padding:0 0 .9rem;border-right:0;border-bottom:1px solid rgb(255 255 255/12%);}
   .strip-group:last-child{padding-bottom:0;border-bottom:0;}
 }
-/* ===== Kusto: orders, order card with legs and money ===== */
+/* ===== Executor: orders, order card with legs and money ===== */
 .entity-switch{display:flex;flex-direction:row!important;align-items:center;gap:.6rem;}
 .entity-switch > span{color:var(--color-quiet);font-size:.68rem;white-space:nowrap;}
 .entity-seg{display:flex;gap:.2rem;padding:.2rem;background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-md);}
@@ -1199,7 +1199,7 @@ button,input,select{color:inherit;font:inherit;}
   <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ true }}">
   <main class="auth-page">
     <section class="auth-story" aria-label="О кабинете">
-      <div class="auth-brand"><span class="brand-mark">K</span><strong>KUSTO LOGISTICS</strong></div>
+      <div class="auth-brand"><span class="brand-mark">Д</span><strong>ДЕМО ЛОГИСТИК</strong></div>
       <div class="auth-route" aria-hidden="true"><span class="auth-route-origin">A</span><span class="auth-route-line"><i></i></span><span class="auth-route-destination">B</span></div>
       <p class="eyebrow">Внутренний кабинет 4PL · Grand Line OS</p>
       <h1>Один заказ.<br>Все плечи.<br><em>Маржа в конце.</em></h1>
@@ -1230,9 +1230,9 @@ button,input,select{color:inherit;font:inherit;}
     <aside data-tour="tour-sidebar" class="app-rail" style="width:{{ sidebarW }}px;">
       <div class="rail-top">
         <div class="brand">
-          <span class="brand-mark">K</span>
+          <span class="brand-mark">Д</span>
           <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}">
-            <span><strong>Kusto Logistics</strong><small>Кабинет 4PL · Grand Line OS</small></span>
+            <span><strong>Демо Логистик</strong><small>Кабинет 4PL · Grand Line OS</small></span>
           </sc-if>
         </div>
         <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}">
@@ -1263,7 +1263,7 @@ button,input,select{color:inherit;font:inherit;}
       <div class="{{ accountCls }}">
         <span class="user-avatar">Р</span>
         <sc-if value="{{ showNavLabels }}" hint-placeholder-val="{{ true }}">
-          <span style="min-width:0;"><strong>Руководство блока</strong><small>Kusto Logistics Management</small></span>
+          <span style="min-width:0;"><strong>Руководство блока</strong><small>Демо Групп</small></span>
           <button class="rail-logout" sc-camel-on-click="{{ doLogout }}">Выйти</button>
         </sc-if>
       </div>
@@ -1819,7 +1819,7 @@ button,input,select{color:inherit;font:inherit;}
       <div class="shipment-content">
         <div class="shipment-heading">
           <div>
-            <p class="eyebrow">Kusto Logistics · склад, терминал, Ж/Д и автопарк в одном кабинете</p>
+            <p class="eyebrow">Демо Логистик · склад, терминал, Ж/Д и автопарк в одном кабинете</p>
             <h1>Сегодня</h1>
             <p>{{ today.lead }}</p>
           </div>
@@ -1964,7 +1964,7 @@ button,input,select{color:inherit;font:inherit;}
       </div>
       </sc-if>
 
-      <!-- ================= «ЗАКАЗЫ»: Kusto orders with legs and money ================= -->
+      <!-- ================= «ЗАКАЗЫ»: the group's orders with legs and money ================= -->
       <sc-if value="{{ scOrders }}" hint-placeholder-val="{{ false }}">
       <div class="shipment-content">
         <div class="shipment-heading">
@@ -1977,7 +1977,7 @@ button,input,select{color:inherit;font:inherit;}
         </div>
 
         <section class="shipments-panel">
-          <div class="results-line"><p>{{ ord.resultLine }}</p><button sc-camel-on-click="{{ ord.openMain }}" class="full-cycle-link"><span class="tag-4pl">сквозной</span>Склад МКС → терминал → Ж/Д → доставка: заказ <span class="mono">{{ ord.mainCode }}</span> →</button></div>
+          <div class="results-line"><p>{{ ord.resultLine }}</p><button sc-camel-on-click="{{ ord.openMain }}" class="full-cycle-link"><span class="tag-4pl">сквозной</span>Склад ДС → терминал → Ж/Д → доставка: заказ <span class="mono">{{ ord.mainCode }}</span> →</button></div>
           <div class="table-scroll">
             <div class="shipment-table order-grid" role="table" aria-label="Заказы">
               <div class="grid-head" role="row">
@@ -2582,7 +2582,7 @@ class Component extends DCLogic {
   state = {
     authed:false, email:'demo@example.com', password:'demo1234',
     selectedLegs:{T:true,C:true,W:true,D:true}, navCollapsed:false,
-    clientScreen:'today', inDone:{}, inAsk:'', inId:'', nBusy:{}, whTab:'ship', whIn:{}, termIn:{}, whOpen:'', legRes:{}, whStart:{}, whLines:{}, orderId:'KL-2610-018', entity:'all', wmsManual:{}, legMarked:{}, orderFrom:'', opsFocus:'', opsBack:null, nOrigin:'Астана', nDest:'Алматы', nCargo:'food', nClient:'food', nDue:'', nLegs:{wh:true,road:true,term:true,rail:true,lm:true}, nPicks:{}, newOrders:[], currentId:'GLL-2610-203', variant:'A', collapsed:{},
+    clientScreen:'today', inDone:{}, inAsk:'', inId:'', nBusy:{}, whTab:'ship', whIn:{}, termIn:{}, whOpen:'', legRes:{}, whStart:{}, whLines:{}, orderId:'DL-2610-018', entity:'all', wmsManual:{}, legMarked:{}, orderFrom:'', opsFocus:'', opsBack:null, nOrigin:'Астана', nDest:'Алматы', nCargo:'food', nClient:'food', nDue:'', nLegs:{wh:true,road:true,term:true,rail:true,lm:true}, nPicks:{}, newOrders:[], currentId:'GLL-2610-203', variant:'A', collapsed:{},
     originKey:'Циндао', destKey:'Алматы', cargoKey:'potato', custNeeded:true,
     query:'', listPage:0, aiOpen:{},
     docKind:'', docSelected:{}, archiveStatus:'',
@@ -2756,7 +2756,7 @@ class Component extends DCLogic {
     "Склад":{"ai_note":"Склад B дешевле, но без холодной зоны — критично для заморозки. Рекомендуем A.","options":[
       {"id":"wh_a","name":"Склад «Алатау Фрост», Алматы","tag":"Рекомендуем","desc":"Холодная зона −18°C, ambient-зона.","price":"$180/мес","metric_label":"есть заморозка","metric_warn":false,"reliability":98,"recommended":true},
       {"id":"wh_b","name":"Склад «Достык-Хранение»","desc":"Дешевле, но без холодной зоны.","price":"$120/мес","price_delta":"−33% к цене","metric_label":"нет заморозки","metric_warn":true,"reliability":90,"recommended":false},
-      {"id":"wh_c","name":"Склад «Кусто Логистик»","desc":"Есть заморозка, дороже среднего.","price":"$220/мес","price_delta":"+22% к цене","metric_label":"есть заморозка","metric_warn":false,"reliability":97,"recommended":false}]},
+      {"id":"wh_c","name":"Склад «Юг Сток»","desc":"Есть заморозка, дороже среднего.","price":"$220/мес","price_delta":"+22% к цене","metric_label":"есть заморозка","metric_warn":false,"reliability":97,"recommended":false}]},
     "Доставка":{"ai_note":"AI распределяет точки по маршруту, объезжая пробки — экономия 15-20 минут на развозку.","options":[
       {"id":"lm_a","name":"«Жетысу Курьер»","tag":"Рекомендуем","desc":"Курьеры с рефрижераторами, температурный контроль в пути.","price":"$45/рейс","metric_label":"DIFOT ~95%","metric_warn":false,"reliability":95,"recommended":true},
       {"id":"lm_b","name":"«CityExpress»","desc":"Дешевле, без темп. контроля.","price":"$32/рейс","price_delta":"−29% к цене","metric_label":"без рефа","metric_warn":true,"reliability":86,"recommended":false},
@@ -2879,7 +2879,7 @@ class Component extends DCLogic {
   }
   handleLogin(){
     this.setState({authed:true});
-    let seen=false; try{ seen = localStorage.getItem('kusto_tour_seen')==='1'; }catch(e){}
+    let seen=false; try{ seen = localStorage.getItem('exec_tour_seen')==='1'; }catch(e){}
   }
   startTour(){
     const st=this.TOUR_STEPS[0];
@@ -2896,7 +2896,7 @@ class Component extends DCLogic {
   }
   endTour(){
     this.setState({tourActive:false, tourRect:null});
-    try{ localStorage.setItem('kusto_tour_seen','1'); }catch(e){}
+    try{ localStorage.setItem('exec_tour_seen','1'); }catch(e){}
   }
   scheduleTourMeasure(){
     clearTimeout(this._tourT1); clearTimeout(this._tourT2);
@@ -3101,8 +3101,8 @@ class Component extends DCLogic {
       onToggle:()=>this.setState(p=>({aiOpen:{...(p.aiOpen||{}),[key]:!(p.aiOpen||{})[key]}})) }; }
 
 
-  // ===== Kusto demo: orders split into legs, each leg with its executor, plan/fact and money. All figures are made up. =====
-  ENT={mks:{name:'MKS Kusto',label:'MKS Kusto'},kl:{name:'Kusto Logistics',label:'Kusto Logistics'},klt:{name:'Kusto Logistics Terminal',label:'Терминал'}};
+  // ===== Executor demo: orders split into legs, each leg with its executor, plan/fact and money. All figures are made up. =====
+  ENT={mks:{name:'Демо Склад',label:'Демо Склад'},kl:{name:'Демо Логистик',label:'Демо Логистик'},klt:{name:'Демо Терминал',label:'Терминал'}};
   LEGT={
     wh:{icon:'warehouse',c:'#8a5516',bg:'#f8ecdc',b:'#ead0ad',kind:'склад'},
     road:{icon:'local_shipping',c:'#2646b9',bg:'#e9edff',b:'#cbd5ff',kind:'авто'},
@@ -3110,13 +3110,13 @@ class Component extends DCLogic {
     rail:{icon:'train',c:'#1f6f78',bg:'#e2f1f2',b:'#bfdfe2',kind:'ж/д'},
     lm:{icon:'pin_drop',c:'#24775b',bg:'#e3f3ec',b:'#bfe0d2',kind:'доставка'}
   };
-  KUSTO_MAIN='KL-2610-018';
-  KUSTO_ORDERS=[
-    {code:'KL-2610-033',created:'25.10 16:40',client:'ТОО «Демо Фуд»',cargo:'Напитки · 12 паллет · 6,8 т',unit:'Паллеты, 8 адресов',contract:'Договор № Д-2026/033 · хранение и развозка',from:'Алматы',to:'Алматы, 8 точек',due:'26.10 18:00',eta:'26.10 16:40',
+  GROUP_MAIN='DL-2610-018';
+  GROUP_ORDERS=[
+    {code:'DL-2610-033',created:'25.10 16:40',client:'ТОО «Демо Фуд»',cargo:'Напитки · 12 паллет · 6,8 т',unit:'Паллеты, 8 адресов',contract:'Договор № Д-2026/033 · хранение и развозка',from:'Алматы',to:'Алматы, 8 точек',due:'26.10 18:00',eta:'26.10 16:40',
      legs:[
-      {t:'wh',ent:'mks',short:'Склад',title:'Хранение и отбор',site:'Склад МКС, Алматы',res:'Заказ на отгрузку № 48-1171',resSub:'12 паллет',p:['26.10 07:00','26.10 09:30'],f:['26.10 07:05','26.10 09:20'],st:'done',rev:78000,costs:[['Труд смены',29000,29000],['Упаковка и плёнка',5000,5000],['Площадь и техника',14000,14000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Развозка по точкам, 8 адресов',site:'Автопарк МКС, Алматы',res:'Фургон 318 ERT 02',resSub:'Е. Нурланов',p:['26.10 10:00','26.10 17:00'],f:['26.10 10:10',null],st:'run',rev:104000,costs:[['Топливо',4000],['Водитель',24000],['Экспедитор на точках',9000],['Амортизация и ТО',26000]],
-       km:64, kmDone:37, depot:{name:'Склад МКС, Алматы',lat:43.3180,lng:76.9350},
+      {t:'wh',ent:'mks',short:'Склад',title:'Хранение и отбор',site:'Склад ДС, Алматы',res:'Заказ на отгрузку № 48-1171',resSub:'12 паллет',p:['26.10 07:00','26.10 09:30'],f:['26.10 07:05','26.10 09:20'],st:'done',rev:78000,costs:[['Труд смены',29000,29000],['Упаковка и плёнка',5000,5000],['Площадь и техника',14000,14000]]},
+      {t:'lm',ent:'mks',short:'Доставка',title:'Развозка по точкам, 8 адресов',site:'Автопарк ДС, Алматы',res:'Фургон 318 ERT 02',resSub:'Е. Нурланов',p:['26.10 10:00','26.10 17:00'],f:['26.10 10:10',null],st:'run',rev:104000,costs:[['Топливо',4000],['Водитель',24000],['Экспедитор на точках',9000],['Амортизация и ТО',26000]],
+       km:64, kmDone:37, depot:{name:'Склад ДС, Алматы',lat:43.3180,lng:76.9350},
        stops:[
         {no:1,point:'Магазин № 1',street:'пр. Суюнбая',lat:43.2960,lng:76.9480,eta:'10:35',fact:'10:32',st:'done',pal:2,kg:1130},
         {no:2,point:'Магазин № 2',street:'пр. Райымбека',lat:43.2705,lng:76.9300,eta:'11:00',fact:'11:04',st:'done',pal:1,kg:570},
@@ -3128,44 +3128,44 @@ class Component extends DCLogic {
         {no:8,point:'Магазин № 5',street:'пр. Достык',lat:43.2370,lng:76.9570,eta:'15:30',fact:'',st:'wait',pal:2,kg:1140}
        ]}
      ],exc:[]},
-    {code:'KL-2610-031',created:'24.10 15:20',client:'ТОО «Демо Ритейл»',cargo:'Товары для дома · 20 паллет · 9,4 т',unit:'Контейнер 40HC, назначается на терминале',contract:'Договор № Д-2026/041 · тариф по направлению',from:'Алматы',to:'Актобе',due:'06.11 18:00',eta:'03.11 14:00',
+    {code:'DL-2610-031',created:'24.10 15:20',client:'ТОО «Демо Ритейл»',cargo:'Товары для дома · 20 паллет · 9,4 т',unit:'Контейнер 40HC, назначается на терминале',contract:'Договор № Д-2026/041 · тариф по направлению',from:'Алматы',to:'Актобе',due:'06.11 18:00',eta:'03.11 14:00',
      legs:[
-      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад МКС, Алматы',res:'Заказ на отгрузку № 48-1164',resSub:'20 паллет',p:['26.10 09:00','26.10 16:00'],f:['26.10 09:15',null],st:'run',rev:136000,costs:[['Труд смены',54000],['Упаковка и плёнка',13000],['Площадь и техника',22000]]},
-      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до терминала',site:'Автопарк МКС, Алматы',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['27.10 08:00','27.10 10:00'],st:'plan',rev:95000,costs:[['Топливо',18500],['Водитель',22000],['Амортизация и ТО',30500]]},
-      {t:'term',ent:'klt',short:'Терминал',title:'Затарка и погрузка на платформу',site:'Kusto Logistics Terminal, Илийский район',res:'Тупик № 3',resSub:'контейнер назначается',p:['27.10 10:00','28.10 12:00'],st:'plan',rev:186000,costs:[['Приём и затарка контейнера',48000],['Хранение, 1 сут',12000],['Погрузка на платформу',32000]]},
+      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад ДС, Алматы',res:'Заказ на отгрузку № 48-1164',resSub:'20 паллет',p:['26.10 09:00','26.10 16:00'],f:['26.10 09:15',null],st:'run',rev:136000,costs:[['Труд смены',54000],['Упаковка и плёнка',13000],['Площадь и техника',22000]]},
+      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до терминала',site:'Автопарк ДС, Алматы',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['27.10 08:00','27.10 10:00'],st:'plan',rev:95000,costs:[['Топливо',18500],['Водитель',22000],['Амортизация и ТО',30500]]},
+      {t:'term',ent:'klt',short:'Терминал',title:'Затарка и погрузка на платформу',site:'Демо Терминал, Алматинская область',res:'Тупик № 3',resSub:'контейнер назначается',p:['27.10 10:00','28.10 12:00'],st:'plan',rev:186000,costs:[['Приём и затарка контейнера',48000],['Хранение, 1 сут',12000],['Погрузка на платформу',32000]]},
       {t:'rail',ent:'kl',short:'Ж/Д',title:'Ж/Д Алматы — Актобе',site:'Свой парк фитинговых платформ',res:'Платформа назначается',resSub:'отправка в плане на 28.10',p:['28.10 14:00','02.11 10:00'],st:'plan',rev:1120000,costs:[['Ж/Д тариф',798000],['Оборот платформы, 5 сут',90000],['Станционные сборы',34000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Актобе',site:'Автопарк МКС, Актобе',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['03.11 09:00','03.11 14:00'],st:'plan',rev:118000,costs:[['Топливо',19000],['Водитель',24000],['Амортизация и ТО',28000],['Выгрузка у получателя',10000]]}
+      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Актобе',site:'Автопарк ДС, Актобе',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['03.11 09:00','03.11 14:00'],st:'plan',rev:118000,costs:[['Топливо',19000],['Водитель',24000],['Амортизация и ТО',28000],['Выгрузка у получателя',10000]]}
      ],exc:[]},
-    {code:'KL-2610-027',created:'15.10 11:05',client:'ТОО «Демо Электроникс»',cargo:'Бытовая техника · 17,8 т',unit:'Контейнер 40HC № DEMO 027',contract:'Договор № Д-2026/057 · импорт из Китая',from:'Сиань',to:'Алматы',due:'30.10 18:00',eta:'30.10 18:00',etaNote:'в срок, запаса нет',
+    {code:'DL-2610-027',created:'15.10 11:05',client:'ТОО «Демо Электроникс»',cargo:'Бытовая техника · 17,8 т',unit:'Контейнер 40HC № DEMO 027',contract:'Договор № Д-2026/057 · импорт из Китая',from:'Сиань',to:'Алматы',due:'30.10 18:00',eta:'30.10 18:00',etaNote:'в срок, запаса нет',
      legs:[
       {t:'rail',ent:'kl',short:'Ж/Д',title:'Ж/Д Сиань — терминал',site:'Подрядчик до границы, своя платформа от перехода',res:'Платформа № 94 027 (демо)',resSub:'контейнер DEMO 027, перегруз на границе',p:['17.10 10:00','25.10 12:00'],f:['17.10 11:40',null],eta:'28.10 12:00',st:'run',late:true,rev:2450000,costs:[['Плечо по Китаю, подрядчик',1690000,1690000],['Ж/Д тариф по Казахстану',336000,336000],['Оборот платформы, 3 сут → 6 сут',54000,108000]],
        note:'Платформа с контейнером стоит на пограничном переходе третьи сутки при плане одни: оборот своей платформы от перехода — 6 суток вместо 3. Прибытие на терминал сдвинуто с 25.10 на 28.10, следующие плечи пересчитаны.'},
-      {t:'term',ent:'klt',short:'Терминал',title:'Приём контейнера и СВХ',site:'Kusto Logistics Terminal, Илийский район',res:'СВХ терминала',resSub:'выгрузка с платформы',p:['25.10 12:00','27.10 12:00'],replan:'пересчёт: 28.10 12:00 — 30.10 12:00',st:'plan',rev:238000,costs:[['Выгрузка с платформы',32000],['СВХ, 2 сут',46000],['Таможенное сопровождение',58000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Алматы',site:'Автопарк МКС, Алматы',res:'Назначается за сутки',resSub:'контейнеровоз',p:['27.10 14:00','27.10 18:00'],replan:'пересчёт: 30.10 14:00 — 18:00',st:'plan',rev:104000,costs:[['Топливо',18000],['Водитель',22000],['Амортизация и ТО',31000]]}
-     ],exc:[{leg:0,at:'24.10 09:00',title:'Ж/Д: простой на пограничном переходе, +3 суток',sub:'Прибытие на терминал сдвинуто с 25.10 на 28.10. Доставка пересчитана на 30.10 — в срок клиента, запаса нет. Прогноз затрат +54 000 ₸ за оборот платформы.',owner:'Ж/Д-диспетчер, Kusto Logistics',due:'27.10 12:00',open:true}]},
-    {code:'KL-2610-024',created:'19.10 09:40',client:'ТОО «Демо Фуд»',cargo:'Бакалея · 18 паллет · 11,2 т',unit:'Контейнер 40HC № DEMO 024',contract:'Договор № Д-2026/033 · импорт из Узбекистана',from:'Ташкент',to:'Алматы',due:'29.10 18:00',eta:'28.10 18:00',
+      {t:'term',ent:'klt',short:'Терминал',title:'Приём контейнера и СВХ',site:'Демо Терминал, Алматинская область',res:'СВХ терминала',resSub:'выгрузка с платформы',p:['25.10 12:00','27.10 12:00'],replan:'пересчёт: 28.10 12:00 — 30.10 12:00',st:'plan',rev:238000,costs:[['Выгрузка с платформы',32000],['СВХ, 2 сут',46000],['Таможенное сопровождение',58000]]},
+      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Алматы',site:'Автопарк ДС, Алматы',res:'Назначается за сутки',resSub:'контейнеровоз',p:['27.10 14:00','27.10 18:00'],replan:'пересчёт: 30.10 14:00 — 18:00',st:'plan',rev:104000,costs:[['Топливо',18000],['Водитель',22000],['Амортизация и ТО',31000]]}
+     ],exc:[{leg:0,at:'24.10 09:00',title:'Ж/Д: простой на пограничном переходе, +3 суток',sub:'Прибытие на терминал сдвинуто с 25.10 на 28.10. Доставка пересчитана на 30.10 — в срок клиента, запаса нет. Прогноз затрат +54 000 ₸ за оборот платформы.',owner:'Ж/Д-диспетчер, Демо Логистик',due:'27.10 12:00',open:true}]},
+    {code:'DL-2610-024',created:'19.10 09:40',client:'ТОО «Демо Фуд»',cargo:'Бакалея · 18 паллет · 11,2 т',unit:'Контейнер 40HC № DEMO 024',contract:'Договор № Д-2026/033 · импорт из Узбекистана',from:'Ташкент',to:'Алматы',due:'29.10 18:00',eta:'28.10 18:00',
      legs:[
-      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад МКС, Ташкент',res:'Заказ на отгрузку № 51-0907',resSub:'18 паллет',p:['20.10 09:00','20.10 17:00'],f:['20.10 09:20','20.10 16:45'],st:'done',rev:132000,costs:[['Труд смены',52000,52000],['Упаковка и плёнка',12000,12000],['Площадь и техника',21000,21000]]},
-      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до станции',site:'Автопарк МКС, Ташкент',res:'Тягач № Т-07 (демо)',resSub:'Ш. Каримов',p:['21.10 08:00','21.10 11:00'],f:['21.10 08:10','21.10 11:20'],st:'done',rev:88000,costs:[['Топливо',16000,16500],['Водитель',20000,20000],['Амортизация и ТО',27000,27000]]},
+      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад ДС, Ташкент',res:'Заказ на отгрузку № 51-0907',resSub:'18 паллет',p:['20.10 09:00','20.10 17:00'],f:['20.10 09:20','20.10 16:45'],st:'done',rev:132000,costs:[['Труд смены',52000,52000],['Упаковка и плёнка',12000,12000],['Площадь и техника',21000,21000]]},
+      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до станции',site:'Автопарк ДС, Ташкент',res:'Тягач № Т-07 (демо)',resSub:'Ш. Каримов',p:['21.10 08:00','21.10 11:00'],f:['21.10 08:10','21.10 11:20'],st:'done',rev:88000,costs:[['Топливо',16000,16500],['Водитель',20000,20000],['Амортизация и ТО',27000,27000]]},
       {t:'rail',ent:'kl',short:'Ж/Д',title:'Ж/Д Ташкент — терминал',site:'Свой парк фитинговых платформ',res:'Платформа № 94 024 (демо)',resSub:'контейнер DEMO 024',p:['21.10 16:00','27.10 12:00'],f:['21.10 17:30',null],st:'run',rev:980000,costs:[['Ж/Д тариф',690000],['Оборот платформы, 6 сут',108000],['Станционные сборы',38000]]},
-      {t:'term',ent:'klt',short:'Терминал',title:'Приём контейнера, СВХ и растарка',site:'Kusto Logistics Terminal, Илийский район',res:'СВХ терминала',resSub:'тупик № 2, растарка после выпуска',p:['27.10 12:00','28.10 12:00'],st:'plan',rev:250000,costs:[['Выгрузка с платформы',32000],['СВХ, 1 сут',23000],['Таможенное сопровождение',58000],['Растарка контейнера',38000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка на склад клиента, Алматы',site:'Автопарк МКС, Алматы',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['28.10 14:00','28.10 18:00'],st:'plan',rev:96000,costs:[['Топливо',17000],['Водитель',22000],['Амортизация и ТО',30000]]}
+      {t:'term',ent:'klt',short:'Терминал',title:'Приём контейнера, СВХ и растарка',site:'Демо Терминал, Алматинская область',res:'СВХ терминала',resSub:'тупик № 2, растарка после выпуска',p:['27.10 12:00','28.10 12:00'],st:'plan',rev:250000,costs:[['Выгрузка с платформы',32000],['СВХ, 1 сут',23000],['Таможенное сопровождение',58000],['Растарка контейнера',38000]]},
+      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка на склад клиента, Алматы',site:'Автопарк ДС, Алматы',res:'Назначается за сутки',resSub:'тягач с полуприцепом',p:['28.10 14:00','28.10 18:00'],st:'plan',rev:96000,costs:[['Топливо',17000],['Водитель',22000],['Амортизация и ТО',30000]]}
      ],exc:[]},
-    {code:'KL-2610-018',created:'12.10 10:14',client:'ТОО «Демо Ритейл»',cargo:'Бытовая химия · 22 паллеты · 14,6 т',unit:'Контейнер 40HC № DEMO 018',contract:'Договор № Д-2026/041 · тариф «Алматы — Астана, контейнер»',from:'Алматы',to:'Астана',due:'21.10 18:00',delivered:'20.10 13:25',
+    {code:'DL-2610-018',created:'12.10 10:14',client:'ТОО «Демо Ритейл»',cargo:'Бытовая химия · 22 паллеты · 14,6 т',unit:'Контейнер 40HC № DEMO 018',contract:'Договор № Д-2026/041 · тариф «Алматы — Астана, контейнер»',from:'Алматы',to:'Астана',due:'21.10 18:00',delivered:'20.10 13:25',
      legs:[
-      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад МКС, Алматы',res:'Заказ на отгрузку № 48-1120',resSub:'22 паллеты, расхождений нет',p:['13.10 09:00','13.10 16:00'],f:['13.10 09:10','13.10 15:40'],st:'done',rev:148000,costs:[['Труд смены',58000,58000],['Упаковка и плёнка',14000,14000],['Площадь и техника',24000,24000]]},
-      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до терминала',site:'Автопарк МКС, Алматы',res:'Тягач 556 ADM 02',resSub:'А. Жумабеков',p:['14.10 08:00','14.10 10:00'],f:['14.10 08:15','14.10 10:05'],st:'done',rev:95000,costs:[['Топливо',18500,18500],['Водитель',22000,22000],['Амортизация и ТО',30500,30500]]},
-      {t:'term',ent:'klt',short:'Терминал',title:'Затарка и погрузка на платформу',site:'Kusto Logistics Terminal, Илийский район',res:'Контейнер DEMO 018',resSub:'тупик № 3',p:['14.10 10:00','15.10 12:00'],f:['14.10 10:05','16.10 11:30'],st:'done',late:true,rev:186000,costs:[['Приём и затарка контейнера',48000,48000],['Хранение, 1 сут → 2 сут',12000,24000],['Погрузка на платформу',32000,32000]],
-       note:'Платформу подали на сутки позже плана: контейнер простоял на терминале 2 суток вместо 1. Причина — подача платформы (Kusto Logistics), затраты легли на Kusto Logistics Terminal. Ж/Д-плечо и доставка пересчитаны на +1 сутки, срок клиенту выдержан.'},
+      {t:'wh',ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад ДС, Алматы',res:'Заказ на отгрузку № 48-1120',resSub:'22 паллеты, расхождений нет',p:['13.10 09:00','13.10 16:00'],f:['13.10 09:10','13.10 15:40'],st:'done',rev:148000,costs:[['Труд смены',58000,58000],['Упаковка и плёнка',14000,14000],['Площадь и техника',24000,24000]]},
+      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до терминала',site:'Автопарк ДС, Алматы',res:'Тягач 556 ADM 02',resSub:'А. Жумабеков',p:['14.10 08:00','14.10 10:00'],f:['14.10 08:15','14.10 10:05'],st:'done',rev:95000,costs:[['Топливо',18500,18500],['Водитель',22000,22000],['Амортизация и ТО',30500,30500]]},
+      {t:'term',ent:'klt',short:'Терминал',title:'Затарка и погрузка на платформу',site:'Демо Терминал, Алматинская область',res:'Контейнер DEMO 018',resSub:'тупик № 3',p:['14.10 10:00','15.10 12:00'],f:['14.10 10:05','16.10 11:30'],st:'done',late:true,rev:186000,costs:[['Приём и затарка контейнера',48000,48000],['Хранение, 1 сут → 2 сут',12000,24000],['Погрузка на платформу',32000,32000]],
+       note:'Платформу подали на сутки позже плана: контейнер простоял на терминале 2 суток вместо 1. Причина — подача платформы (Демо Логистик), затраты легли на Демо Терминал. Ж/Д-плечо и доставка пересчитаны на +1 сутки, срок клиенту выдержан.'},
       {t:'rail',ent:'kl',short:'Ж/Д',title:'Ж/Д терминал — Астана',site:'Свой парк фитинговых платформ',res:'Платформа № 94 018 (демо)',resSub:'контейнер DEMO 018',p:['15.10 14:00','18.10 10:00'],replan:'пересчёт: 16.10 14:00 — 19.10 10:00',f:['16.10 14:00','19.10 09:20'],st:'done',rev:742000,costs:[['Ж/Д тариф',512000,512000],['Оборот платформы, 3 сут',54000,54000],['Станционные сборы',32000,32000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Астана',site:'Автопарк МКС, Астана',res:'Тягач 630 BKE 01',resSub:'Н. Ермеков',p:['19.10 10:00','19.10 14:00'],replan:'пересчёт: 20.10 10:00 — 14:00',f:['20.10 10:00','20.10 13:25'],st:'done',rev:129000,costs:[['Топливо',21000,21000],['Водитель',26000,26000],['Амортизация и ТО',29000,29000],['Выгрузка у получателя',12000,12000]]}
+      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Астана',site:'Автопарк ДС, Астана',res:'Тягач 630 BKE 01',resSub:'Н. Ермеков',p:['19.10 10:00','19.10 14:00'],replan:'пересчёт: 20.10 10:00 — 14:00',f:['20.10 10:00','20.10 13:25'],st:'done',rev:129000,costs:[['Топливо',21000,21000],['Водитель',26000,26000],['Амортизация и ТО',29000,29000],['Выгрузка у получателя',12000,12000]]}
      ],
-     exc:[{leg:2,at:'15.10 09:00',title:'Терминал: платформа подана на сутки позже плана',sub:'Хранение контейнера 2 суток вместо 1, +12 000 ₸ к затратам. Причина — подача платформы (Kusto Logistics), затраты легли на Kusto Logistics Terminal: его маржа 82 000 ₸ вместо 94 000 ₸. Следующие плечи пересчитаны на +1 сутки, срок клиенту выдержан.',owner:'Ж/Д-диспетчер, Kusto Logistics',due:'16.10 12:00',open:false,causeT:'rail'}],
+     exc:[{leg:2,at:'15.10 09:00',title:'Терминал: платформа подана на сутки позже плана',sub:'Хранение контейнера 2 суток вместо 1, +12 000 ₸ к затратам. Причина — подача платформы (Демо Логистик), затраты легли на Демо Терминал: его маржа 82 000 ₸ вместо 94 000 ₸. Следующие плечи пересчитаны на +1 сутки, срок клиенту выдержан.',owner:'Ж/Д-диспетчер, Демо Логистик',due:'16.10 12:00',open:false,causeT:'rail'}],
      events:[
       ['12.10 10:14','Заявка получена по почте','AI разобрал письмо клиента и создал черновик заказа','Система'],
       ['12.10 10:40','Ставка рассчитана: 1 300 000 ₸','Договорной тариф; плановая себестоимость цепочки — 945 000 ₸','Менеджер продаж'],
-      ['12.10 11:25','Цепочка собрана: 5 плеч, 3 юрлица','Склад и автопарк МКС, терминал, платформа Kusto Logistics','Планировщик'],
-      ['12.10 11:26','Заказ на отгрузку № 48-1120 создан в WMS','Склад МКС, Алматы','WMS'],
+      ['12.10 11:25','Цепочка собрана: 5 плеч, 3 юрлица','Склад и автопарк ДС, терминал, платформа Демо Логистик','Планировщик'],
+      ['12.10 11:26','Заказ на отгрузку № 48-1120 создан в WMS','Склад ДС, Алматы','WMS'],
       ['13.10 09:10','Склад: отбор начат','','WMS'],
       ['13.10 15:40','Склад: контроль пройден, заказ у ворот отгрузки','22 паллеты, расхождений нет','WMS'],
       ['14.10 08:15','Первая миля: выезд со склада','Тягач 556 ADM 02','Диспетчер'],
@@ -3181,20 +3181,20 @@ class Component extends DCLogic {
       ['20.10 15:10','Затраты собраны по плечам: 957 000 ₸, маржа 343 000 ₸','Ж/Д тариф — по накладной, остальное — по нормативам юрлиц, сверх плана — из событий плеча','Учёт'],
       ['21.10 10:00','Счёт клиенту выставлен: 1 300 000 ₸','','Финансы']
      ]},
-    {code:'KL-2610-012',created:'06.10 14:30',client:'ТОО «Демо Фуд»',cargo:'Напитки · 14 паллет · 8,1 т',unit:'Паллеты, 9 адресов',contract:'Договор № Д-2026/033 · хранение и развозка',from:'Алматы',to:'Алматы, 9 точек',due:'08.10 18:00',delivered:'08.10 16:35',
+    {code:'DL-2610-012',created:'06.10 14:30',client:'ТОО «Демо Фуд»',cargo:'Напитки · 14 паллет · 8,1 т',unit:'Паллеты, 9 адресов',contract:'Договор № Д-2026/033 · хранение и развозка',from:'Алматы',to:'Алматы, 9 точек',due:'08.10 18:00',delivered:'08.10 16:35',
      legs:[
-      {t:'wh',ent:'mks',short:'Склад',title:'Хранение и отбор',site:'Склад МКС, Алматы',res:'Заказ на отгрузку № 48-1088',resSub:'14 паллет',p:['07.10 08:00','07.10 13:00'],f:['07.10 08:05','07.10 12:40'],st:'done',rev:84000,costs:[['Труд смены',31000,31000],['Упаковка и плёнка',6000,6000],['Площадь и техника',15000,15000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Развозка по точкам, 9 адресов',site:'Автопарк МКС, Алматы',res:'Фургон 318 ERT 02',resSub:'Е. Нурланов',p:['08.10 08:00','08.10 17:00'],f:['08.10 08:20','08.10 16:35'],st:'done',rev:112000,costs:[['Топливо',4500,5700],['Водитель',24000,24000],['Экспедитор на точках',9500,9500],['Амортизация и ТО',26000,26000]]}
+      {t:'wh',ent:'mks',short:'Склад',title:'Хранение и отбор',site:'Склад ДС, Алматы',res:'Заказ на отгрузку № 48-1088',resSub:'14 паллет',p:['07.10 08:00','07.10 13:00'],f:['07.10 08:05','07.10 12:40'],st:'done',rev:84000,costs:[['Труд смены',31000,31000],['Упаковка и плёнка',6000,6000],['Площадь и техника',15000,15000]]},
+      {t:'lm',ent:'mks',short:'Доставка',title:'Развозка по точкам, 9 адресов',site:'Автопарк ДС, Алматы',res:'Фургон 318 ERT 02',resSub:'Е. Нурланов',p:['08.10 08:00','08.10 17:00'],f:['08.10 08:20','08.10 16:35'],st:'done',rev:112000,costs:[['Топливо',4500,5700],['Водитель',24000,24000],['Экспедитор на точках',9500,9500],['Амортизация и ТО',26000,26000]]}
      ],exc:[]},
-    {code:'KL-2610-009',created:'03.10 10:10',client:'ТОО «Демо Электроникс»',cargo:'Электроника · 12,3 т',unit:'Контейнер 40HC № DEMO 009',contract:'Договор № Д-2026/057 · тариф по направлению',from:'Астана',to:'Алматы',due:'13.10 18:00',delivered:'14.10 12:10',lateBy:'опоздание 1 сут · перенос получателем',lateCause:'client',
+    {code:'DL-2610-009',created:'03.10 10:10',client:'ТОО «Демо Электроникс»',cargo:'Электроника · 12,3 т',unit:'Контейнер 40HC № DEMO 009',contract:'Договор № Д-2026/057 · тариф по направлению',from:'Астана',to:'Алматы',due:'13.10 18:00',delivered:'14.10 12:10',lateBy:'опоздание 1 сут · перенос получателем',lateCause:'client',
      legs:[
-      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до станции, Астана',site:'Автопарк МКС, Астана',res:'Тягач 630 BKE 01',resSub:'Н. Ермеков',p:['05.10 09:00','05.10 12:00'],f:['05.10 09:10','05.10 11:50'],st:'done',rev:98000,costs:[['Топливо',20000,20000],['Водитель',24000,24000],['Амортизация и ТО',29000,29000]]},
+      {t:'road',ent:'mks',short:'Первая миля',title:'Первая миля до станции, Астана',site:'Автопарк ДС, Астана',res:'Тягач 630 BKE 01',resSub:'Н. Ермеков',p:['05.10 09:00','05.10 12:00'],f:['05.10 09:10','05.10 11:50'],st:'done',rev:98000,costs:[['Топливо',20000,20000],['Водитель',24000,24000],['Амортизация и ТО',29000,29000]]},
       {t:'rail',ent:'kl',short:'Ж/Д',title:'Ж/Д Астана — терминал',site:'Свой парк фитинговых платформ',res:'Платформа № 94 009 (демо)',resSub:'контейнер DEMO 009',p:['06.10 12:00','09.10 12:00'],f:['06.10 13:10','11.10 08:40'],st:'done',late:true,rev:742000,costs:[['Ж/Д тариф',512000,512000],['Оборот платформы, 3 сут → 5 сут',54000,90000],['Станционные сборы',32000,32000]],
        note:'Отправка шла 5 суток вместо 3: платформа ждала формирования состава. Маржа плеча — 108 000 ₸ вместо плановых 144 000 ₸.'},
-      {t:'term',ent:'klt',short:'Терминал',title:'Выгрузка и растарка контейнера',site:'Kusto Logistics Terminal, Илийский район',res:'Тупик № 2',resSub:'контейнер DEMO 009',p:['09.10 12:00','10.10 12:00'],replan:'пересчёт: 11.10 12:00 — 12.10 12:00',f:['11.10 08:40','12.10 10:15'],st:'done',rev:164000,costs:[['Выгрузка с платформы',32000,32000],['Растарка контейнера',40000,40000],['Хранение, 1 сут',12000,12000]]},
-      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Алматы',site:'Автопарк МКС, Алматы',res:'Тягач 441 CNT 02',resSub:'Д. Серикбаев',p:['10.10 14:00','10.10 18:00'],replan:'пересчёт: 12.10 14:00 — 18:00',f:['14.10 09:30','14.10 12:10'],st:'done',late:true,rev:96000,costs:[['Топливо',17000,17000],['Водитель',22000,22000],['Амортизация и ТО',30000,30000],['Простой машины и водителя, 2 сут',0,32000]],
+      {t:'term',ent:'klt',short:'Терминал',title:'Выгрузка и растарка контейнера',site:'Демо Терминал, Алматинская область',res:'Тупик № 2',resSub:'контейнер DEMO 009',p:['09.10 12:00','10.10 12:00'],replan:'пересчёт: 11.10 12:00 — 12.10 12:00',f:['11.10 08:40','12.10 10:15'],st:'done',rev:164000,costs:[['Выгрузка с платформы',32000,32000],['Растарка контейнера',40000,40000],['Хранение, 1 сут',12000,12000]]},
+      {t:'lm',ent:'mks',short:'Доставка',title:'Доставка получателю, Алматы',site:'Автопарк ДС, Алматы',res:'Тягач 441 CNT 02',resSub:'Д. Серикбаев',p:['10.10 14:00','10.10 18:00'],replan:'пересчёт: 12.10 14:00 — 18:00',f:['14.10 09:30','14.10 12:10'],st:'done',late:true,rev:96000,costs:[['Топливо',17000,17000],['Водитель',22000,22000],['Амортизация и ТО',30000,30000],['Простой машины и водителя, 2 сут',0,32000]],
        note:'Получатель перенёс окно приёмки с 12.10 на 14.10: простой машины и водителя +32 000 ₸. Плечо закрыто в минус.'}
-     ],exc:[{leg:1,at:'07.10 16:00',title:'Ж/Д: отправка задерживается на 2 суток',sub:'Платформа ждала формирования состава: оборот 5 суток вместо 3, +36 000 ₸. Терминал и доставка пересчитаны на 12.10 — срок клиента 13.10 выдерживался.',owner:'Планировщик цепочки',due:'08.10 12:00',open:false,hitT:'term'},{leg:3,at:'12.10 11:30',title:'Доставка: получатель перенёс окно приёмки на 2 суток',sub:'Заказ доставлен 14.10 при сроке 13.10. Простой машины и водителя +32 000 ₸, плечо закрыто в минус 5 000 ₸. Причина — получатель, затраты легли на автопарк MKS Kusto. Акт простоя — основание перевыставить их клиенту.',owner:'Диспетчер автопарка, MKS Kusto',due:'14.10 12:00',open:false}]}
+     ],exc:[{leg:1,at:'07.10 16:00',title:'Ж/Д: отправка задерживается на 2 суток',sub:'Платформа ждала формирования состава: оборот 5 суток вместо 3, +36 000 ₸. Терминал и доставка пересчитаны на 12.10 — срок клиента 13.10 выдерживался.',owner:'Планировщик цепочки',due:'08.10 12:00',open:false,hitT:'term'},{leg:3,at:'12.10 11:30',title:'Доставка: получатель перенёс окно приёмки на 2 суток',sub:'Заказ доставлен 14.10 при сроке 13.10. Простой машины и водителя +32 000 ₸, плечо закрыто в минус 5 000 ₸. Причина — получатель, затраты легли на автопарк Демо Склад. Акт простоя — основание перевыставить их клиенту.',owner:'Диспетчер автопарка, Демо Склад',due:'14.10 12:00',open:false}]}
   ];
   kzt(n){ if(n==null) return '—'; const neg=n<0; const str=String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+(?!\d))/g,' '); return (neg?'−':'')+str+' ₸'; }
   kztShort(n){ const neg=n<0; const a=Math.abs(n); const str=a>=1e6?(a/1e6).toFixed(2).replace('.',',')+' млн ₸':this.kzt(a); return (neg?'−':'')+str; }
@@ -3211,12 +3211,12 @@ class Component extends DCLogic {
     if(l.t==='rail') return ['Платформа № 94 '+n+' (демо)','контейнер DEMO '+n,'платформа назначена'];
     if(l.t==='term') return [/азнач/.test(l.res)?'Тупик № 3':l.res,'контейнер DEMO '+n,'контейнер назначен'];
     const city=Object.keys(this.FLEET).find(c=>l.site.indexOf(c)>=0)||'Алматы'; return [this.FLEET[city][0],this.FLEET[city][1],'машина назначена']; }
-  giveRes(code,i,e){ if(e&&e.stopPropagation) e.stopPropagation(); const o=this.kustoOrders().find(x=>x.code===code); if(!o) return; const r=this.pickRes(o,o.legs[i]);
+  giveRes(code,i,e){ if(e&&e.stopPropagation) e.stopPropagation(); const o=this.groupOrders().find(x=>x.code===code); if(!o) return; const r=this.pickRes(o,o.legs[i]);
     this.setState(p=>({legRes:{...(p.legRes||{}),[code+':'+i]:true}})); this.fire(code+': '+r[2]+' — '+r[0]+', '+r[1],'check_circle'); }
   // Orders with the operator's manual marks applied and money summed per leg.
-  kustoOrders(){
+  groupOrders(){
     const marked=this.state.legMarked||{}, given=this.state.legRes||{};
-    return (this.state.newOrders||[]).concat(this.KUSTO_ORDERS).map(o=>{
+    return (this.state.newOrders||[]).concat(this.GROUP_ORDERS).map(o=>{
       const extra=[];
       const legs=o.legs.map((l,i)=>{
         let leg={...l};
@@ -3242,13 +3242,13 @@ class Component extends DCLogic {
       return {...o, legs, done, started, openExc, chip, stateSub, extraEvents:extra};
     });
   }
-  buildKusto(){
+  buildGroup(){
     const s=this.state, ent=s.entity||'all', E=this.ENT;
     const inScope=l=>ent==='all'||l.ent===ent;
-    const all=this.kustoOrders();
+    const all=this.groupOrders();
     const sum=(legs,f)=>legs.reduce((a,l)=>a+f(l),0);
     const mcls=m=>m<0?'margin-neg':'margin-pos';
-    const entityOpts=[['all','Группа целиком'],['mks','MKS Kusto'],['kl','Kusto Logistics'],['klt','Терминал']].map(([k,label])=>({label,cls:'segmented-option'+(ent===k?' segmented-option-on':''),onPick:()=>this.setState({entity:k})}));
+    const entityOpts=[['all','Группа целиком'],['mks','Демо Склад'],['kl','Демо Логистик'],['klt','Терминал']].map(([k,label])=>({label,cls:'segmented-option'+(ent===k?' segmented-option-on':''),onPick:()=>this.setState({entity:k})}));
     const scopeName=ent==='all'?'Группа целиком':E[ent].name;
 
     // ---- list
@@ -3269,7 +3269,7 @@ class Component extends DCLogic {
     const legCount=sum(visible,o=>o.legs.filter(inScope).length);
     const overCost=sum(visible,o=>sum(o.legs.filter(inScope),l=>Math.max(0,l.cf-l.cp)));
     const ord={
-      eyebrow: ent==='all'?'Логистический блок Kusto · все юрлица':'Плечи юрлица · '+E[ent].name,
+      eyebrow: ent==='all'?'Логистический блок группы · все юрлица':'Плечи юрлица · '+E[ent].name,
       lead: ent==='all'?'Каждый заказ — цепочка плеч по активам группы. Деньги считаются по плечу и складываются в заказ.':'Показаны заказы, где есть плечи '+E[ent].name+'. Выручка, затраты и маржа — только по своим плечам.',
       tiles:[
         {label:'Заказы',big:String(visible.length),cls:'strip-num',third:'в работе '+running+' · плеч '+legCount},
@@ -3281,17 +3281,17 @@ class Component extends DCLogic {
       ],
       byEnt: ent==='all' ? ['kl','mks','klt'].map(k=>{ const ls=all.flatMap(o=>o.legs).filter(l=>l.ent===k); const r=sum(ls,l=>l.rev), m=r-sum(ls,l=>l.cf); return {name:E[k].name, margin:this.kztShort(m), pct:this.pct(m,r), legs:ls.length+' '+this.plural(ls.length,'плечо','плеча','плеч'), onPick:()=>this.setState({entity:k})}; }) : [], hasByEnt: ent==='all',
       rows, resultLine:'показаны '+rows.length+' из '+all.length+' · '+scopeName,
-      mainCode:this.KUSTO_MAIN, openMain:()=>this.setState({clientScreen:'order',orderId:this.KUSTO_MAIN,orderFrom:''})
+      mainCode:this.GROUP_MAIN, openMain:()=>this.setState({clientScreen:'order',orderId:this.GROUP_MAIN,orderFrom:''})
     };
 
     // ---- card
-    const o=all.find(x=>x.code===s.orderId)||all.find(x=>x.code===this.KUSTO_MAIN);
+    const o=all.find(x=>x.code===s.orderId)||all.find(x=>x.code===this.GROUP_MAIN);
     const manual=s.wmsManual||{};
     const legs=o.legs.map((l,i)=>{ const T=this.LEGT[l.t], st=this.legState(l), mine=inScope(l), domId='leg-'+o.code+'-'+i;
-      const wms=l.t==='wh'&&!l.out?{ icon:'inventory_2', fg:'#24775b', title:'WMS Kusto',
+      const wms=l.t==='wh'&&!l.out?{ icon:'inventory_2', fg:'#24775b', title:'WMS группы',
         sub:l.st==='done'?'заказ собран в разделе «Склад»: задачи на отбор выполнены, контроль пройден':'заказ на отгрузку ведётся в разделе «Склад»: задачи на отбор, контроль, ворота',
         canToggle:false, canMark:false, toggleLabel:'', onToggle:()=>{}, onMark:()=>{} }:null;
-      return { domId, icon:T.icon, c:T.c, bg:T.bg, short:l.short, title:l.title, step:'Плечо '+(i+1)+' из '+o.legs.length+' · '+T.kind, entName:l.out?'Подрядчик · договор с Kusto Logistics':E[l.ent].name, st,
+      return { domId, icon:T.icon, c:T.c, bg:T.bg, short:l.short, title:l.title, step:'Плечо '+(i+1)+' из '+o.legs.length+' · '+T.kind, entName:l.out?'Подрядчик · договор с Демо Логистик':E[l.ent].name, st,
         stepCls:'chain-step'+(mine?'':' leg-off'), panelCls:'leg-panel'+(mine?'':' leg-off'),
         hasSection:!l.out, sectionLabel:'Раздел «'+this.SECT[this.SECT_OF[l.t]].nav+'»', onSection:()=>{ this._legFocus='ops-row-'+o.code+'-'+i; this.setState({whTab:'ship', whOpen:'', clientScreen:this.SECT_OF[l.t], opsFocus:o.code+':'+i, orderFrom:'', opsBack:{code:o.code,i}}); },
         onJump:()=>{ const el=document.getElementById(domId); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },
@@ -3319,7 +3319,7 @@ class Component extends DCLogic {
     const docType={wh:'Складская накладная на отгрузку',road:'ТТН — первая миля',term:'Акт приёма-передачи контейнера',rail:'Ж/Д накладная',lm:'ТТН с отметкой получателя'};
     const docs=[{type:'Заявка клиента',meta:o.client+' · '+o.created,ready:true}]
       .concat(o.legs.map(l=>({type:docType[l.t],meta:this.ENT[l.ent].name+' · '+l.title,ready:l.st==='done'})))
-      .concat(o.done?[{type:'Акт оказанных услуг',meta:'Kusto Logistics · по заказу '+o.code,ready:true},{type:'Счёт клиенту',meta:this.kzt(sum(o.legs,l=>l.rev)),ready:true}]:[])
+      .concat(o.done?[{type:'Акт оказанных услуг',meta:'Демо Логистик · по заказу '+o.code,ready:true},{type:'Счёт клиенту',meta:this.kzt(sum(o.legs,l=>l.rev)),ready:true}]:[])
       .map(d=>({...d, notReady:!d.ready, onDownload:()=>this.fire('В демо файл не скачивается: '+d.type,'download')}));
     const entCount=new Set(o.legs.map(l=>l.ent)).size;
     const oc={ code:o.code, from:o.from, to:o.to, chip:o.chip, client:o.client,
@@ -3341,7 +3341,7 @@ class Component extends DCLogic {
   syncLmMap(){
     const el=document.getElementById('lm-map');
     if(!el || typeof L==='undefined'){ if(this._lmMap && !el){ this._lmMap.remove(); this._lmMap=null; this._lmEl=null; } return; }
-    let leg=null; this.KUSTO_ORDERS.forEach(o=>o.legs.forEach(l=>{ if(!leg&&l.stops&&l.st==='run') leg=l; })); if(!leg) return;
+    let leg=null; this.GROUP_ORDERS.forEach(o=>o.legs.forEach(l=>{ if(!leg&&l.stops&&l.st==='run') leg=l; })); if(!leg) return;
     const color='#2646b9', focus=this.state.lmFocus||'';
     if(this._lmEl!==el){
       if(this._lmMap) this._lmMap.remove();
@@ -3370,20 +3370,20 @@ class Component extends DCLogic {
 
   // ===== Sections: one asset's legs across all orders. Rows are the very legs of the order cards, so numbers match. =====
   NOW='26.10 12:25';
-  WHLOAD={'Склад МКС, Алматы':84,'Склад МКС, Астана':72,'Склад МКС, Ташкент':66};
+  WHLOAD={'Склад ДС, Алматы':84,'Склад ДС, Астана':72,'Склад ДС, Ташкент':66};
   SECT_OF={wh:'wh',road:'lm',lm:'lm',term:'term',rail:'rail'};
   SECT={
-    wh:{types:['wh'],ent:'mks',nav:'Склад',title:'Склад',eyebrow:'MKS Kusto · WMS: приёмка, отбор, отгрузка',tile:'Заказы склада',
-      lead:'Наша WMS на площадках МКС: приёмка и размещение, отбор по заказам на отгрузку, контроль и отгрузка. Задачи уходят исполнителям на ТСД. У группы 16 складов; здесь — площадки, где есть заказы кабинета.',
+    wh:{types:['wh'],ent:'mks',nav:'Склад',title:'Склад',eyebrow:'Демо Склад · WMS: приёмка, отбор, отгрузка',tile:'Заказы склада',
+      lead:'Наша WMS на площадках ДС: приёмка и размещение, отбор по заказам на отгрузку, контроль и отгрузка. Задачи уходят исполнителям на ТСД. У группы 12 складов; здесь — площадки, где есть заказы кабинета.',
       colRes:'Заказ на отгрузку и площадка',tableTitle:'Заказы на отгрузку',unit:['заказ на отгрузку','заказа на отгрузку','заказов на отгрузку']},
-    term:{types:['term'],ent:'klt',nav:'Терминал',title:'Терминал',eyebrow:'Kusto Logistics Terminal · TOS: КПП, площадка, ж/д фронт',tile:'Операции',
-      lead:'Наша TOS на терминале: заявки и въезд через КПП, размещение на площадке, затарка и растарка, подачи на тупики. Задания уходят операторам техники. Площадка в Илийском районе: 1 680 контейнеров, 4,2 км путей.',
+    term:{types:['term'],ent:'klt',nav:'Терминал',title:'Терминал',eyebrow:'Демо Терминал · TOS: КПП, площадка, ж/д фронт',tile:'Операции',
+      lead:'Наша TOS на терминале: заявки и въезд через КПП, размещение на площадке, затарка и растарка, подачи на тупики. Задания уходят операторам техники. Площадка в Алматинской области: 1 500 контейнеров, 3,5 км путей.',
       colRes:'Ресурс и операция',tableTitle:'Операции терминала',unit:['операция','операции','операций']},
-    rail:{types:['rail'],ent:'kl',nav:'Рейсы',title:'Рейсы',eyebrow:'Kusto Logistics · Ж/Д-отправки на своих платформах',tile:'Отправки',
-      lead:'Отправки на фитинговых платформах по заказам кабинета. В парке группы 190 платформ; здесь — платформы под заказами кабинета.',
+    rail:{types:['rail'],ent:'kl',nav:'Рейсы',title:'Рейсы',eyebrow:'Демо Логистик · Ж/Д-отправки на своих платформах',tile:'Отправки',
+      lead:'Отправки на фитинговых платформах по заказам кабинета. В парке группы 150 платформ; здесь — платформы под заказами кабинета.',
       colRes:'Платформа и маршрут',tableTitle:'Отправки',unit:['отправка','отправки','отправок']},
-    lm:{types:['road','lm'],ent:'mks',nav:'Последняя миля',title:'Последняя миля',eyebrow:'MKS Kusto · автопарк: первая миля и доставка',tile:'Выезды',
-      lead:'Выезды автопарка МКС по заказам кабинета: первая миля до терминала или станции и доставка получателю.',
+    lm:{types:['road','lm'],ent:'mks',nav:'Последняя миля',title:'Последняя миля',eyebrow:'Демо Склад · автопарк: первая миля и доставка',tile:'Выезды',
+      lead:'Выезды автопарка ДС по заказам кабинета: первая миля до терминала или станции и доставка получателю.',
       colRes:'Машина и выезд',tableTitle:'Выезды автопарка',unit:['выезд','выезда','выездов']}
   };
   whenDate(w){ const m=/(\d\d)\.(\d\d) (\d\d):(\d\d)/.exec(w||''); return m? new Date(2026,+m[2]-1,+m[1],+m[3],+m[4]).getTime() : 0; }
@@ -3392,7 +3392,7 @@ class Component extends DCLogic {
   legDays(l,re){ for(const c of l.costs){ const m=re.exec(c[0]); if(m) return {plan:+m[1], fact:m[2]?+m[2]:+m[1]}; } return null; }
   buildSection(key){
     const S=this.SECT[key], E=this.ENT, s=this.state, now=this.whenDate(this.NOW);
-    const all=this.kustoOrders();
+    const all=this.groupOrders();
     const AMB={fg:'#a4571c',bg:'#f8ecdc',b:'#ead0ad'}, BLU={fg:'#2646b9',bg:'#e9edff',b:'#cbd5ff'}, NEU={fg:'#5f655f',bg:'#ebe6dc',b:'#d7d1c5'}, GRN={fg:'#24775b',bg:'#e3f3ec',b:'#bfe0d2'};
     const mcls=m=>m<0?'margin-neg':'margin-pos';
     const num=n=>this.kzt(n).replace(' ₸','');
@@ -3471,7 +3471,7 @@ class Component extends DCLogic {
       const def=(list.find(x=>x.id===s.opsFocus)||list.find(x=>x.l.st==='run')||list[0]||{}).id||'';
       const cur= s.whOpen==='none' ? '' : (list.some(x=>x.id===s.whOpen)?s.whOpen:def);
       tasks=list.map(x=>({ no:x.no, stage:x.stage, fg:x.tone.fg, bg:x.tone.bg, b:x.tone.b, icon:x.si>=3?'inventory':'inventory_2',
-        sub:x.o.code+' · '+x.o.client+' · '+x.l.site.replace('Склад МКС, ',''), pct:Math.round(x.picked/x.n*100),
+        sub:x.o.code+' · '+x.o.client+' · '+x.l.site.replace('Склад ДС, ',''), pct:Math.round(x.picked/x.n*100),
         steps:STG.map((label,i)=>({label, cls:'task-step'+(i<=x.si?' task-step-on':'')})),
         metaL:'отобрано '+x.picked+' из '+x.n, metaR:x.l.st==='done'?'закрыт '+x.l.f[1]:'план до '+x.l.p[1],
         next:x.nx?'Дальше: '+x.nx.short.toLowerCase()+' · '+x.nx.p[0]:'Последнее плечо заказа',
@@ -3484,7 +3484,7 @@ class Component extends DCLogic {
         const rest=lines.filter(z=>z.st!=='собрано').length;
         task={ eyebrow:o.code+' · '+o.client+' · плечо '+(l.i+1)+' из '+o.legs.length, title:l.res, stage:x.stage, fg:x.tone.fg, bg:x.tone.bg, b:x.tone.b, code:o.code,
           facts:[
-            {dt:'Площадка',dd:l.site,sub:'WMS Kusto · зона отбора: проезды A–D, ярус 1'},
+            {dt:'Площадка',dd:l.site,sub:'WMS группы · зона отбора: проезды A–D, ярус 1'},
             {dt:'Ворота и смена',dd:'Ворота '+gateOf(o),sub:'зона отгрузки · смена А · 4 комплектовщика'},
             {dt:'План',dd:l.p[0]+' — '+l.p[1].slice(6),sub:l.f?'факт с '+l.f[0]+(l.f[1]?' до '+l.f[1]:''):'ещё не начат'},
             {dt:'Дальше по цепочке',dd:x.nx?x.nx.short+' · '+x.nx.p[0]:'—',sub:x.nx?x.nx.res+(x.nx.resSub?' · '+x.nx.resSub:''):'последнее плечо заказа'}],
@@ -3591,19 +3591,19 @@ class Component extends DCLogic {
       const cnt=k=>wt.filter(t=>t.st===ST[k][0]).length;
       const zone=(name,note,used,total,u)=>({ name, note, pct:Math.min(100,Math.round(used/total*100)), label:'занято '+String(used).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' из '+String(total).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+u });
       const zones=[
-        zone('Зона А','гружёные на отправление · до 4 ярусов',301,420,'мест'),
-        zone('Зона Б','гружёные с прибытия · до 4 ярусов',287,420,'мест'),
+        zone('Зона А','гружёные на отправление · до 4 ярусов',268,360,'мест'),
+        zone('Зона Б','гружёные с прибытия · до 4 ярусов',251,360,'мест'),
         zone('СВХ','контейнеры под таможенным контролем',152,240,'мест'),
-        zone('Депо порожних','порожние под затарку · до 5 ярусов',318,360,'мест'),
+        zone('Депо порожних','порожние под затарку · до 5 ярусов',262,300,'мест'),
         zone('Рефрижераторная зона','подключение и контроль температуры',21,48,'мест'),
         zone('Зона затарки и растарки','рампа, погрузчики, бригада',3,24,'мест'),
         zone('Досмотровая зона','досмотр, взвешивание, перетарка',5,24,'мест'),
         zone('Ремонтная площадка','осмотр и ремонт контейнеров',4,24,'мест'),
         zone('Зона опасных грузов','отдельное хранение по классам',37,120,'мест'),
-        zone('Ж/Д фронт','тупики № 1–3 · 4,2 км путей · тупик № 1 занят вне заказов кабинета',1,3,'тупиков') ];
+        zone('Ж/Д фронт','тупики № 1–3 · 3,5 км путей · тупик № 1 занят вне заказов кабинета',1,3,'тупиков') ];
       const TABS=[['ship','Операции',String(open.length)],['in','КПП и Ж/Д фронт',String(docs.length)],['tasks','Задания',String(wt.length-cnt('done'))],['topo','Площадка','']];
-      const site=(legs[0]||{l:{site:'Kusto Logistics Terminal, Илийский район'}}).l.site;
-      wh={ site, siteNote:'Площадка: '+site+' · TOS Kusto',
+      const site=(legs[0]||{l:{site:'Демо Терминал, Алматинская область'}}).l.site;
+      wh={ site, siteNote:'Площадка: '+site+' · TOS группы',
         tabs:TABS.map(([k,label,n])=>({label, n, hasN:!!n&&n!=='0', cls:'wh-tab'+(whTab===k?' wh-tab-on':''), onClick:()=>this.setState({whTab:k})})),
         units, uCap:'Контейнеры по заказам кабинета: от заявки до платформы или выдачи',
         wtasks:wt, wtCount:'в работе '+cnt('run')+' · к выполнению '+(cnt('todo')+cnt('set'))+' · выполнено '+cnt('done'),
@@ -3624,7 +3624,7 @@ class Component extends DCLogic {
     if(key==='lm'){ cardsTitle='Машины под заказами кабинета';
       const veh=[...new Set(legs.filter(x=>!/азнач/.test(x.l.res)).map(x=>x.l.res))];
       cards=veh.map(v=>{ const ls=legs.filter(x=>x.l.res===v), last=ls.slice().sort((a,b)=>this.whenDate(b.l.p[0])-this.whenDate(a.l.p[0]))[0], m=ls.reduce((a,x)=>a+x.l.margin,0);
-        return { icon:'local_shipping', color:m<0?'#c94a46':'#2646b9', title:v, kind:last.l.site.replace('Автопарк МКС, ',''), sub:last.l.resSub, hasBar:false, pct:0,
+        return { icon:'local_shipping', color:m<0?'#c94a46':'#2646b9', title:v, kind:last.l.site.replace('Автопарк ДС, ',''), sub:last.l.resSub, hasBar:false, pct:0,
           metaL:unit(ls.length), metaR:'маржа '+this.kzt(m), hasNote:true, note:'Последний выезд: '+last.o.code+', '+last.l.title.charAt(0).toLowerCase()+last.l.title.slice(1)+', '+(last.l.f&&last.l.f[1]?'закрыт '+last.l.f[1]:(last.l.st==='run'?'в работе':'в плане на '+last.l.p[0])), onOpen:open(last.o.code,last.l.i) }; }); }
 
     // «Последняя миля»: the round that is on the road now, drawn on the map
@@ -3719,7 +3719,7 @@ class Component extends DCLogic {
     const avail={wh:!imp&&!ext, road:!imp&&!ext, term:imp||almFrom||almTo, rail:true, lm:true};
     const on=t=>t==='rail'||(avail[t]&&!!s.nLegs[t]);
     const R=this.N_RAIL[from+'>'+to]||s.xRail||{d:4,tar:640000,rev:900000,stn:34000};
-    const TERM='Kusto Logistics Terminal, Илийский район';
+    const TERM='Демо Терминал, Алматинская область';
     const termKind=imp?'svh':(almFrom?'load':'unload');
     const termDef={
       svh:{title:'Приём контейнера и СВХ',res:'СВХ терминала',resSub:'выгрузка с платформы',hours:48,rev:238000,alt:256000,queue:'очередь на СВХ — 1 сут',costs:[['Выгрузка с платформы',32000],['СВХ, 2 сут',46000],['Таможенное сопровождение',58000]]},
@@ -3729,20 +3729,20 @@ class Component extends DCLogic {
     const railCosts=R.china?[['Плечо по Китаю, подрядчик',R.china],['Ж/Д тариф по Казахстану',R.tar],['Оборот платформы, '+R.pd+' сут',18000*R.pd]]:[['Ж/Д тариф',R.tar],['Оборот платформы, '+R.d+' сут',18000*R.d],['Станционные сборы',R.stn]];
     const toTerm=almFrom&&on('term'), intoTerm=(almTo||imp)&&on('term');
     const defs={
-      wh:{ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад МКС, '+from,res:'Заказ на отгрузку создаётся при запуске',resSub:cargo.pal,rev:136000,costs:[['Труд смены',54000],['Упаковка и плёнка',13000],['Площадь и техника',22000]],
-        own:{desc:'свой актив · MKS Kusto',metric:'загрузка площадки '+(this.WHLOAD['Склад МКС, '+from]||72)+'%'}, alt:{name:'Сторонний склад, '+from,desc:'подрядчик · договор хранения',cost:142000,metric:'окно приёмки — через сутки',delay:24},
+      wh:{ent:'mks',short:'Склад',title:'Отбор и комплектация',site:'Склад ДС, '+from,res:'Заказ на отгрузку создаётся при запуске',resSub:cargo.pal,rev:136000,costs:[['Труд смены',54000],['Упаковка и плёнка',13000],['Площадь и техника',22000]],
+        own:{desc:'свой актив · Демо Склад',metric:'загрузка площадки '+(this.WHLOAD['Склад ДС, '+from]||72)+'%'}, alt:{name:'Сторонний склад, '+from,desc:'подрядчик · договор хранения',cost:142000,metric:'окно приёмки — через сутки',delay:24},
         ai:'свой склад дешевле на 53 000 ₸ и передаёт статусы в кабинет. У подрядчика окно приёмки через сутки: вся цепочка сдвигается на день.'},
-      road:{ent:'mks',short:'Первая миля',title:toTerm?'Первая миля до терминала':'Первая миля до станции',site:'Автопарк МКС, '+from,res:'Назначается за сутки',resSub:'тягач с полуприцепом',rev:95000,costs:[['Топливо',18500],['Водитель',22000],['Амортизация и ТО',30500]],
-        own:{desc:'свой актив · MKS Kusto',metric:'тягач свободен на дату'}, alt:{name:'Наёмный перевозчик, '+from,desc:'подрядчик · разовая заявка',cost:78000,metric:'опоздания на подачу: 2 из 10',delay:0},
+      road:{ent:'mks',short:'Первая миля',title:toTerm?'Первая миля до терминала':'Первая миля до станции',site:'Автопарк ДС, '+from,res:'Назначается за сутки',resSub:'тягач с полуприцепом',rev:95000,costs:[['Топливо',18500],['Водитель',22000],['Амортизация и ТО',30500]],
+        own:{desc:'свой актив · Демо Склад',metric:'тягач свободен на дату'}, alt:{name:'Наёмный перевозчик, '+from,desc:'подрядчик · разовая заявка',cost:78000,metric:'опоздания на подачу: 2 из 10',delay:0},
         ai:'наёмная машина дороже на 7 000 ₸, а водитель и амортизация своего тягача, 52 500 ₸, остаются в затратах группы и при найме. Подрядчик нужен, только если своя машина занята.'},
       term:{ent:'klt',short:'Терминал',title:termDef.title,site:TERM,res:termDef.res,resSub:termDef.resSub,rev:termDef.rev,costs:termDef.costs,
-        own:{desc:'свой актив · Kusto Logistics Terminal',metric:'тупик свободен на дату'}, alt:{name:'Сторонний терминал, Алматы',desc:'подрядчик · по прейскуранту',cost:termDef.alt,metric:termDef.queue,delay:24},
+        own:{desc:'свой актив · Демо Терминал',metric:'тупик свободен на дату'}, alt:{name:'Сторонний терминал, Алматы',desc:'подрядчик · по прейскуранту',cost:termDef.alt,metric:termDef.queue,delay:24},
         ai:imp?'СВХ и таможенное сопровождение на своём терминале: выпуск и выдача в одном месте. У подрядчика очередь добавляет сутки к сроку.':'свой терминал работает под дату своей платформы. У подрядчика очередь добавляет сутки к сроку, а услуга дороже внутреннего тарифа.'},
       rail:{ent:'kl',short:'Ж/Д',title:'Ж/Д '+from+' — '+(intoTerm?'терминал':to),site:R.china?'Подрядчик до границы, своя платформа от перехода':'Свой парк фитинговых платформ',res:'Платформа назначается',resSub:'отправка в плане',rev:R.rev,costs:railCosts,
-        own:{name:R.china?'Своя платформа от пограничного перехода':'',desc:'свой актив · Kusto Logistics',metric:'платформа свободна на дату'}, alt:{name:'Платформа стороннего оператора',desc:'подрядчик · аренда под отправку',cost:R.rev+45000,metric:'подача по заявке, 2 сут',delay:48},
+        own:{name:R.china?'Своя платформа от пограничного перехода':'',desc:'свой актив · Демо Логистик',metric:'платформа свободна на дату'}, alt:{name:'Платформа стороннего оператора',desc:'подрядчик · аренда под отправку',cost:R.rev+45000,metric:'подача по заявке, 2 сут',delay:48},
         ai:'платформа оператора дороже внутреннего тарифа и подаётся на двое суток позже. Нужна, только если свой парк занят: это и есть цена незагруженного актива.'},
-      lm:{ent:'mks',short:'Доставка',title:'Доставка получателю, '+to,site:'Автопарк МКС, '+to,res:'Назначается за сутки',resSub:imp?'контейнеровоз':'тягач с полуприцепом',rev:118000,costs:[['Топливо',19000],['Водитель',24000],['Амортизация и ТО',28000],['Выгрузка у получателя',10000]],
-        own:{desc:'свой актив · MKS Kusto',metric:'машина назначается за сутки'}, alt:{name:'Наёмный перевозчик, '+to,desc:'подрядчик · разовая заявка',cost:89000,metric:'опоздания к окну: 3 из 10',delay:0},
+      lm:{ent:'mks',short:'Доставка',title:'Доставка получателю, '+to,site:'Автопарк ДС, '+to,res:'Назначается за сутки',resSub:imp?'контейнеровоз':'тягач с полуприцепом',rev:118000,costs:[['Топливо',19000],['Водитель',24000],['Амортизация и ТО',28000],['Выгрузка у получателя',10000]],
+        own:{desc:'свой актив · Демо Склад',metric:'машина назначается за сутки'}, alt:{name:'Наёмный перевозчик, '+to,desc:'подрядчик · разовая заявка',cost:89000,metric:'опоздания к окну: 3 из 10',delay:0},
         ai:'наёмная машина дороже на 8 000 ₸ и чаще опаздывает к окну получателя, а срок клиенту закрывает именно это плечо.'}
     };
     const seq= imp?['rail','term','lm'] : almFrom?['wh','road','term','rail','lm'] : almTo?['wh','road','rail','term','lm'] : ['wh','road','rail','lm'];
@@ -3756,7 +3756,7 @@ class Component extends DCLogic {
       else { a=this.dayAt(cur,1,9)+wait; z=a+(imp&&!almTo?48:5)*H; cur=z; }
       const cost=d.costs.reduce((x,c)=>x+c[1],0);
       const base={t,ent:d.ent,short:d.short,title:d.title,site:d.site,res:d.res,resSub:d.resSub,p:[this.whenFmt(a),this.whenFmt(z)],st:'plan',rev:d.rev,costs:d.costs};
-      const leg= pick==='own' ? base : {...base, ent:'kl', out:true, site:d.alt.name, res:'Подрядчик', resSub:'договор с Kusto Logistics', costs:[['Услуга подрядчика',d.alt.cost]]};
+      const leg= pick==='own' ? base : {...base, ent:'kl', out:true, site:d.alt.name, res:'Подрядчик', resSub:'договор с Демо Логистик', costs:[['Услуга подрядчика',d.alt.cost]]};
       return {leg, t, pick, ownCost:cost, def:d, busy:!!busy[t]}; });
     const rev=legs.reduce((a,x)=>a+x.leg.rev,0), cost=legs.reduce((a,x)=>a+x.leg.costs.reduce((b,c)=>b+c[1],0),0);
     const ents=new Set(legs.map(x=>x.leg.ent)).size;
@@ -3772,9 +3772,9 @@ class Component extends DCLogic {
     const s=this.state, E=this.ENT, rq=this.newReq(), n=rq.legs.length, ALL=this.N_ALL;
     const inR=s.inId?this.inReqs().find(x=>x.id===s.inId):null;
     const legWord=n+' '+this.plural(n,'плечо','плеча','плеч'), entWord=rq.ents+' '+this.plural(rq.ents,'юрлицо','юрлица','юрлиц');
-    const code='KL-2610-0'+(34+(s.newOrders||[]).length);
+    const code='DL-2610-0'+(34+(s.newOrders||[]).length);
     const NAME={wh:'Склад',road:'Первая миля',term:'Терминал',rail:'Ж/Д',lm:'Доставка'};
-    const SUB={wh:'MKS Kusto · отбор и комплектация',road:'автопарк МКС · до станции',term:rq.imp?'СВХ и таможенное сопровождение':'затарка, погрузка, растарка',rail:'своя платформа · основа цепочки',lm:'автопарк МКС · до получателя'};
+    const SUB={wh:'Демо Склад · отбор и комплектация',road:'автопарк ДС · до станции',term:rq.imp?'СВХ и таможенное сопровождение':'затарка, погрузка, растарка',rail:'своя платформа · основа цепочки',lm:'автопарк ДС · до получателя'};
     const OFF={wh:'на стороне отправителя',road:'на стороне отправителя',term:'терминала группы на маршруте нет'};
     const setLegs=keys=>{ const m={}; ALL.forEach(t=>{ m[t]=t==='rail'||keys.indexOf(t)>=0; }); this.setState({nLegs:m}); };
     const cur=ALL.filter(rq.on);
@@ -3791,7 +3791,7 @@ class Component extends DCLogic {
     const hint= rq.imp ? 'груз идёт из '+rq.O.gen+' и пересекает границу: '+(rq.on('term')?'добавили СВХ и таможенное сопровождение на терминале.':'терминал выключен, таможенное оформление — вне заказа.')+' Склад и первая миля — на стороне отправителя.'
       : 'маршрут внутри Казахстана, таможенное оформление не нужно.'+termLine;
     const lower=(x,t)=>t==='rail'?x:x.charAt(0).toLowerCase()+x.slice(1);
-    const chain=rq.legs.map((x,i)=>({role:x.leg.short, name:x.leg.site, entity:x.leg.out?'Подрядчик · договор с Kusto Logistics':E[x.leg.ent].name+' · '+lower(x.leg.title,x.t), main:this.LEGT[x.t].c, step:'плечо '+(i+1)}));
+    const chain=rq.legs.map((x,i)=>({role:x.leg.short, name:x.leg.site, entity:x.leg.out?'Подрядчик · договор с Демо Логистик':E[x.leg.ent].name+' · '+lower(x.leg.title,x.t), main:this.LEGT[x.t].c, step:'плечо '+(i+1)}));
     const planBlocks=rq.legs.map(x=>{ const d=x.def, pick=x.pick;
       const mk=(id,letter,name,desc,cost,metric,warn,tag,delta)=>{ const picked=pick===id; return { id, letter, name, tag, hasTag:!!tag, desc, price:this.kzt(cost), priceDelta:delta||'', hasDelta:!!delta, deltaColor:'#8a5516',
         metricLabel:metric, metricWarn:warn, metricColor:warn?'#8a5516':'#3a4148', cls:'grid-row'+(picked?' plan-row-on':''), btnCls:'button '+(picked?'button-ink':'')+' plan-btn', btnLabel:picked?'Выбран':'Выбрать',
@@ -3834,7 +3834,7 @@ class Component extends DCLogic {
       demo:{code}, orchFrom:rq.from, orchTo:rq.to,
       orchCaption:rq.client.label+' · '+rq.cargo.label+' · '+legWord+', '+entWord+' · ставка '+this.kzt(rq.rev)+', плановая маржа '+this.kzt(rq.margin)+' · срок клиенту '+rq.due.slice(0,5)+', '+rq.slackText,
       orchNote:'После запуска каждое плечо получает задание у своего юрлица: это видно в ленте заказа. Факт, затраты и маржа считаются по каждому плечу.',
-      orchParties:rq.legs.map(x=>({ role:x.leg.short, name:x.leg.site, entity:x.leg.out?'Подрядчик · договор с Kusto Logistics':E[x.leg.ent].name+' · '+x.leg.res.charAt(0).toLowerCase()+x.leg.res.slice(1), icon:this.LEGT[x.t].icon, main:this.LEGT[x.t].c, bg:this.LEGT[x.t].bg, status:'Запланировано', stFg:'#5f655f', stBg:'#e5e0d7', stBorder:'#d7d1c5' })),
+      orchParties:rq.legs.map(x=>({ role:x.leg.short, name:x.leg.site, entity:x.leg.out?'Подрядчик · договор с Демо Логистик':E[x.leg.ent].name+' · '+x.leg.res.charAt(0).toLowerCase()+x.leg.res.slice(1), icon:this.LEGT[x.t].icon, main:this.LEGT[x.t].c, bg:this.LEGT[x.t].bg, status:'Запланировано', stFg:'#5f655f', stBg:'#e5e0d7', stBorder:'#d7d1c5' })),
       orchTimeline:rq.legs.map(x=>({ seg:x.leg.short, title:x.leg.title, party:x.leg.p[0]+' — '+x.leg.p[1]+' · '+x.leg.site, color:this.LEGT[x.t].c })),
       legLegend:rq.legs.map(x=>({label:x.leg.short,color:this.LEGT[x.t].c})),
       openRequested:()=>{ if(inR&&rq.slack<0){ this.fire('Срок клиента '+rq.due.slice(0,5)+' не выдерживается: '+(rq.legs.some(x=>x.busy&&x.pick==='own')?'свой актив занят, смените исполнителя на шаге «Исполнители»':'предложите клиенту свой срок во «Входящих»'),'warning'); return; }
@@ -3851,7 +3851,7 @@ class Component extends DCLogic {
   ];
   IN_WHY=['Срок не выдерживается','Нет свободных активов на дату','Ставка ниже затрат','Маршрут вне сети группы'];
   // ===== Link to the client's cabinet (two-sided demo shell, index.html). Opened on its own, this page has no parent and none of this fires. =====
-  LINK_NAME='Kusto Logistics';
+  LINK_NAME='Демо Логистик';
   linkToReq(L){
     const known=this.N_ORIGINS.flatMap(g=>g.items).find(x=>x.key===L.origin&&!x.imp), imp=!!L.customs, far=L.country&&L.country!=='Казахстан';
     const gen={'Китай':'Китая','Россия':'России'}[L.country]||L.country;
@@ -3909,7 +3909,7 @@ class Component extends DCLogic {
       onManual:()=>this.setState({...this.N_FORM, inAsk:'', clientScreen:'new'}) };
   }
   buildToday(items){
-    const E=this.ENT, all=this.kustoOrders();
+    const E=this.ENT, all=this.groupOrders();
     const AMB={fg:'#a4571c',bg:'#f8ecdc',b:'#ead0ad'}, BLU={fg:'#2646b9',bg:'#e9edff',b:'#cbd5ff'}, NEU={fg:'#5f655f',bg:'#ebe6dc',b:'#d7d1c5'};
     const secs=['wh','term','rail','lm'].map(k=>({k, S:this.SECT[k], v:this.buildSection(k)}));
     const toSect=(k,code,i)=>()=>{ this._legFocus='ops-row-'+code+'-'+i; this.setState({whTab:'ship', whOpen:'', clientScreen:k, opsFocus:code+':'+i, orderFrom:'', opsBack:null}); };
@@ -3941,10 +3941,10 @@ class Component extends DCLogic {
     const E=this.ENT, num=n=>this.kzt(n).replace(' ₸',''), mcls=m=>m<0?'margin-neg':'margin-pos';
     const row=(name,ent,r,cls,onOpen)=>({ name, ent, n:String(r.n), rev:num(r.rev), cost:num(r.cost), over:r.over?'+'+num(r.over):'—', overCls:r.over?'leg-late':'', margin:num(r.margin), marginCls:mcls(r.margin), pct:this.pct(r.margin,r.rev), cls, onOpen });
     const rows=secs.map(({k,S,v})=>row(S.nav, E[S.ent].name, v.raw, 'grid-row', ()=>this.setState({whTab:'ship', whOpen:'', clientScreen:k, orderFrom:'', opsFocus:'', opsBack:null})));
-    const outs=this.kustoOrders().flatMap(o=>o.legs).filter(l=>l.out);
+    const outs=this.groupOrders().flatMap(o=>o.legs).filter(l=>l.out);
     const sumR=a=>({n:a.reduce((x,r)=>x+r.n,0), rev:a.reduce((x,r)=>x+r.rev,0), cost:a.reduce((x,r)=>x+r.cost,0), over:a.reduce((x,r)=>x+r.over,0), margin:a.reduce((x,r)=>x+r.margin,0)});
     const outR={n:outs.length, rev:outs.reduce((a,l)=>a+l.rev,0), cost:outs.reduce((a,l)=>a+l.cf,0), over:0, margin:outs.reduce((a,l)=>a+l.margin,0)};
-    if(outs.length) rows.push(row('Подрядчики','вне активов группы · договор с Kusto Logistics',outR,'grid-row fin-plain',()=>{}));
+    if(outs.length) rows.push(row('Подрядчики','вне активов группы · договор с Демо Логистик',outR,'grid-row fin-plain',()=>{}));
     rows.push(row('Итого по группе','все юрлица',sumR(secs.map(x=>x.v.raw).concat(outs.length?[outR]:[])),'grid-row fin-plain fin-total',()=>{}));
     return { rows };
   }
@@ -3981,14 +3981,14 @@ class Component extends DCLogic {
       navRow('fin','Финансы','payments',['fin'],{groupBefore:'Учёт'})
     ];
 
-    const titles={today:['Сегодня','26.10.2026'],inbox:['Входящие заказы','Заявки клиентов'],fin:['Финансы','Деньги по плечам, разделам и юрлицам'],new:['Новая заявка','Заведена вручную'],ai:inFlow?['Заявка '+s.inId,'Исполнитель на каждое плечо']:['AI-план','Исполнитель на каждое плечо'],orch:inFlow?['Заявка '+s.inId,'Заказ перед запуском']:['Оркестрация','Заказ перед запуском'],orders:['Kusto Logistics','Данные условные'],list:['Демо-клиент',''],docs:['Демо-клиент',''],wh:['Склад','MKS Kusto'],term:['Терминал','Kusto Logistics Terminal'],rail:['Рейсы','Kusto Logistics'],lm:['Последняя миля','MKS Kusto · автопарк']};
+    const titles={today:['Сегодня','26.10.2026'],inbox:['Входящие заказы','Заявки клиентов'],fin:['Финансы','Деньги по плечам, разделам и юрлицам'],new:['Новая заявка','Заведена вручную'],ai:inFlow?['Заявка '+s.inId,'Исполнитель на каждое плечо']:['AI-план','Исполнитель на каждое плечо'],orch:inFlow?['Заявка '+s.inId,'Заказ перед запуском']:['Оркестрация','Заказ перед запуском'],orders:['Демо Логистик','Данные условные'],list:['Демо-клиент',''],docs:['Демо-клиент',''],wh:['Склад','Демо Склад'],term:['Терминал','Демо Терминал'],rail:['Рейсы','Демо Логистик'],lm:['Последняя миля','Демо Склад · автопарк']};
     const clientTitle=(titles[cs]||['',''])[0], clientSubtitle=(titles[cs]||['',''])[1];
     const scOps=!!this.SECT[cs];
     const ops=scOps?this.buildSection(cs):null;
     const backLabel=s.orderFrom&&this.SECT[s.orderFrom]?this.SECT[s.orderFrom].nav:({today:'Сегодня',inbox:'Входящие заказы'}[s.orderFrom]||'Все заказы');
     const clientKicker=(scNew||scAI||scOrch)?(inFlow?'Входящий заказ':'Новый заказ'):scOrders?'Логистический блок':(scList||scDocs)?'Контур клиента':scToday?'Центр управления':scInbox?'Заявки клиентов':scFin?'Учёт':'Операции';
     const notCard=!scCard&&!scOrder;
-    const kusto=this.buildKusto();
+    const grp=this.buildGroup();
 
     const showStepper=scNew||scAI||scOrch;
     const stepDefs=inFlow?[['inbox','Заявка клиента'],['ai','Исполнители'],['orch','Принять заказ']]:[['new','Сборка цепочки'],['ai','AI-план'],['orch','Оркестрация']];
@@ -4360,9 +4360,9 @@ class Component extends DCLogic {
       clientNav, clientTitle, clientSubtitle, notCard,
       showNavLabels, navJustify: showNavLabels?'flex-start':'center', sidebarW: s.navCollapsed?84:272,
       navCollapsedFlag: s.navCollapsed, accountCls: s.navCollapsed?'rail-account rail-account-collapsed':'rail-account', clientKicker,
-      doLogout:()=>{ if(s.linkReq) this.linkSay(s.linkReq.id,null); this.setState({authed:false, clientScreen:'today', inDone:{}, inAsk:'', whTab:'ship', whIn:{}, termIn:{}, whOpen:'', legRes:{}, whStart:{}, whLines:{}, entity:'all', wmsManual:{}, legMarked:{}, orderFrom:'', opsFocus:'', opsBack:null, newOrders:[], ...this.N_FORM, orderId:this.KUSTO_MAIN}); },
+      doLogout:()=>{ if(s.linkReq) this.linkSay(s.linkReq.id,null); this.setState({authed:false, clientScreen:'today', inDone:{}, inAsk:'', whTab:'ship', whIn:{}, termIn:{}, whOpen:'', legRes:{}, whStart:{}, whLines:{}, entity:'all', wmsManual:{}, legMarked:{}, orderFrom:'', opsFocus:'', opsBack:null, newOrders:[], ...this.N_FORM, orderId:this.GROUP_MAIN}); },
       scToday, scInbox, scFin, today, inbox, fin, backStepLabel:inFlow?'Входящие заказы':'Сборка цепочки', goBackStep:()=>this.setState({clientScreen:inFlow?'inbox':'new'}), planStepLabel:inFlow?'Исполнители':'AI-план', launchLabel:inFlow?'Принять заказ →':'Открыть в кабинете →',
-      scOrders, scOrder, ord:kusto.ord, oc:kusto.oc, showEntity:scOrders||scOrder||scFin, entityOpts:kusto.entityOpts, goOrders:()=>this.setState({clientScreen:s.orderFrom||'orders'}),
+      scOrders, scOrder, ord:grp.ord, oc:grp.oc, showEntity:scOrders||scOrder||scFin, entityOpts:grp.entityOpts, goOrders:()=>this.setState({clientScreen:s.orderFrom||'orders'}),
       collapseIcon: s.navCollapsed?'chevron_right':'chevron_left', toggleNav:()=>this.setState(p=>({navCollapsed:!p.navCollapsed})),
       showStepper, steps, scNew, scAI, scOrch, scList, scCard, scDocs, scWh, scLm,
       scOps, ops, backLabel, hasOpsBack:scOps&&!!s.opsBack, opsBackLabel:s.opsBack?'Заказ '+s.opsBack.code:'',
