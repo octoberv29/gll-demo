@@ -2431,7 +2431,7 @@ class Component extends DCLogic {
     return { code:this.DEMO_ID, requires_customs:s.custNeeded, route:{country_from:country, origin:origin.label, destination:s.destKey},
       cargo:cargo.label, weight_kg:null, volume_m3:null, temp_regime:cargo.temp?'да, −18°C':'нет',
       state:'PREPARING', state_label:'Подготовка', headline:answer?answer.head:'Подготовка — исполнители выбраны, ждём подтверждения', attention:!!r&&r.st!=='ok',
-      transport:{carrier:this.CARRIER_NAMES[s.picked], vehicle_plate:null, mode:'АВТО', planned_date:'31 октября',
+      transport:{carrier:(r&&r.st==='ok')?who:this.CARRIER_NAMES[s.picked], vehicle_plate:null, mode:'АВТО', planned_date:'31 октября',
         stops:[{city:origin.label,type:'PICKUP'},{city:s.destKey,type:'DROPOFF'}]},
       customs: s.custNeeded ? {state:'REQUEST', state_label:'Заявка', svh:null, declaration_no:null, note:'заявка на ВЭД сформирована'} : null,
       documents:[], timeline:[{date:'26 октября', time:'12:25', segment:'TRANSPORT', text:'Заявка оформлена', sub:'Цепочка собрана в «Новой заявке»'}].concat(answer?[{date:'26 октября', time:'12:25', segment:'TRANSPORT', text:answer.text, sub:answer.sub}]:[]),

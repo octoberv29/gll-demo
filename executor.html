@@ -1903,7 +1903,7 @@ button,input,select{color:inherit;font:inherit;}
             <sc-if value="{{ r.done }}" hint-placeholder-val="{{ false }}">
               <div class="in-actions">
                 <span class="in-done"><span class="status-chip" style="color:{{ r.chip.fg }};background:{{ r.chip.bg }};border-color:{{ r.chip.b }};">{{ r.chipLabel }}</span><span>{{ r.doneText }}</span></span>
-                <span class="in-btns"><button sc-camel-on-click="{{ r.onDone }}" class="button">{{ r.doneBtn }}</button></span>
+                <span class="in-btns"><button sc-camel-on-click="{{ r.onDone }}" class="button">{{ r.doneBtn }}</button><sc-if value="{{ r.hasDone2 }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ r.onDone2 }}" class="button button-primary">{{ r.doneBtn2 }}</button></sc-if></span>
               </div>
             </sc-if>
           </article>
@@ -2368,7 +2368,7 @@ button,input,select{color:inherit;font:inherit;}
               </dl>
               <div class="table-scroll">
                 <div class="shipment-table task-lines" role="table" aria-label="Строки заказа на отгрузку">
-                  <div class="grid-head" role="row"><span role="columnheader">Товар</span><span role="columnheader">Ячейки отбора и контейнеры</span><span role="columnheader" class="num-cell">План, конт.</span><span role="columnheader" class="num-cell">Отобрано</span><span role="columnheader">Состояние</span><span role="columnheader"></span></div>
+                  <div class="grid-head" role="row"><span role="columnheader">Товар</span><span role="columnheader">Ячейки отбора и паллеты</span><span role="columnheader" class="num-cell">План, пал.</span><span role="columnheader" class="num-cell">Отобрано</span><span role="columnheader">Состояние</span><span role="columnheader"></span></div>
                   <sc-for list="{{ ops.task.lines }}" as="ln" hint-placeholder-count="4">
                     <div class="grid-row" role="row">
                       <span><strong>{{ ln.name }}</strong><small class="cell-sub mono">{{ ln.sku }}</small></span>
@@ -3491,7 +3491,7 @@ class Component extends DCLogic {
           lines, hint: l.st==='plan'?'Заказ на отгрузку запланирован. Запустите отбор: задачи уйдут комплектовщикам на ТСД.' : l.st==='done'?('Контроль пройден, контейнеры '+(x.gone?'отгружены.':'у ворот отгрузки, ждут машину следующего плеча.')) : rest?'Каждая строка — задача на отбор. Комплектовщик подтверждает её на ТСД. Осталось строк: '+rest+'.':'Все задачи на отбор выполнены: проведите контроль и передайте контейнеры к воротам.',
           canStart:l.st==='plan', canMark:l.st==='run'&&x.all, onOrder:open(o.code,l.i),
           onStart:()=>{ this.setState(q=>({whOpen:x.id, whStart:{...(q.whStart||{}),[x.id]:true}})); this.fire(l.res+': отбор начат, запись в ленте заказа','play_circle'); },
-          onMark:()=>{ this.setState(q=>({whOpen:x.id, legMarked:{...(q.legMarked||{}),[x.id]:true}})); this.fire(l.res+': контроль пройден, контейнеры у ворот, плечо закрыто','check_circle'); } }; }
+          onMark:()=>{ this.setState(q=>({whOpen:x.id, legMarked:{...(q.legMarked||{}),[x.id]:true}})); this.fire(l.res+': контроль пройден, паллеты у ворот, плечо закрыто','check_circle'); } }; }
 
       // one WMS base runs one physical warehouse: tasks, receiving and topology are shown for one site
       const site=((x||list.find(y=>y.l.st==='run')||list[0]||{l:{}}).l.site)||'';
@@ -3529,7 +3529,7 @@ class Component extends DCLogic {
         zone('Зона отбора','проезды A–D, ярус 1',231,288,'ячеек'),
         zone('Транзитная зона','буфер перед узкопроходными стеллажами',6,24,'мест'),
         zone('Зона некондиции','брак и нарушенная упаковка',4,16,'мест'),
-        zone('Зона отгрузки','контейнеры собранных заказов у ворот',atGate,60,'мест'),
+        zone('Зона отгрузки','паллеты собранных заказов у ворот',atGate,60,'мест'),
         zone('Зона загрузки','ворота 1–6: заняты отгрузкой и приёмкой',gates,6,'ворот') ];
       const TABS=[['ship','Отгрузка',String(whOpenN)],['in','Приёмка',String(inDocs.filter(d=>d.si<5).length)],['tasks','Задачи',String(wt.length-cnt('done'))],['topo','Топология','']];
       wh={ site, siteNote:site?'Площадка: '+site+' · одна база WMS ведёт одну площадку':'',
@@ -3868,8 +3868,10 @@ class Component extends DCLogic {
   linkSay(id,v){ const L=this.state.linkReq; if(!L||L.id!==id||window.parent===window) return;
     try{ window.parent.postMessage({type:'gll-link-reply',reply:v?{...v,id,executor:this.LINK_NAME}:null}, location.origin); }catch(err){} }
   inboxItems(){ const done=this.state.inDone||{};
-    return this.inReqs().map(r=>{ const form={...this.N_FORM,...r.form}; return {r, form, rq:this.newReq(form), auto:this.newReq({...form,nDue:''}).due, d:done[r.id]||null}; }); }
-  openIn(it){ this.setState({...this.N_FORM, ...it.r.form, inId:it.r.id, inAsk:'', clientScreen:'ai'}); }
+    return this.inReqs().map(r=>{ const dd=done[r.id]||null, agreed=dd&&dd.st==='agreed'?dd.due:'';
+      // the client agreed to the proposed date: the request is back in the queue with that date and can be accepted
+      const form={...this.N_FORM,...r.form,...(agreed?{nDue:agreed}:{})}; return {r, form, agreed, rq:this.newReq(form), auto:this.newReq({...form,nDue:''}).due, d:agreed?null:dd}; }); }
+  openIn(it){ this.setState({...it.form, inId:it.r.id, inAsk:'', clientScreen:'ai'}); }
   buildInbox(items){
     const s=this.state, E=this.ENT;
     const AMB={fg:'#a4571c',bg:'#f8ecdc',b:'#ead0ad'}, NEU={fg:'#5f655f',bg:'#ebe6dc',b:'#d7d1c5'}, GRN={fg:'#24775b',bg:'#e3f3ec',b:'#bfe0d2'}, RED={fg:'#b13d39',bg:'#fbeceb',b:'#efc9c7'};
@@ -3879,17 +3881,18 @@ class Component extends DCLogic {
       const warn= rq.slack<0 ? 'Срок клиента '+due5+' не выдерживается: прогноз доставки по цепочке — '+eta5+'. Можно предложить клиенту срок '+auto5+' или отказать.'
         : busy.length ? 'Свой актив занят на дату: '+busy.map(x=>x.leg.short.toLowerCase()).join(', ')+'. В расчёте стоит подрядчик — заказ идёт '+(rq.slack>0?'с запасом '+rq.slack+' сут':'в срок без запаса')+'; со своим активом доставка на сутки позже.'
         : 'Все плечи на своих активах группы, запас по сроку — '+rq.slack+' сут.';
-      let chip=NEU, chipLabel='', doneText='', doneBtn='', onDone=()=>{};
+      let chip=NEU, chipLabel='', doneText='', doneBtn='', onDone=()=>{}, doneBtn2='', onDone2=()=>{};
       if(d&&d.st==='ok'){ chip=GRN; chipLabel='Принят'; doneText='Заказ '+d.code+' в работе: каждое плечо получило задание у своего юрлица.'; doneBtn='Открыть заказ'; onDone=()=>this.setState({clientScreen:'order',orderId:d.code,orderFrom:'inbox',entity:'all'}); }
       else if(d&&d.st==='no'){ chip=RED; chipLabel='Отклонён'; doneText='Клиенту ушёл отказ. Причина: '+d.why.charAt(0).toLowerCase()+d.why.slice(1)+'.'; doneBtn='Вернуть в очередь'; onDone=()=>set(r.id,null); }
-      else if(d&&d.st==='counter'){ chip=AMB; chipLabel='Ждём клиента'; doneText='Клиенту предложен срок '+d.due.slice(0,5)+' вместо '+due5+'. Заявка вернётся сюда с его ответом.'; doneBtn='Отозвать'; onDone=()=>set(r.id,null); }
+      else if(d&&d.st==='counter'){ chip=AMB; chipLabel='Ждём клиента'; doneText='Клиенту предложен срок '+d.due.slice(0,5)+' вместо '+due5+'. Заявка вернётся сюда с его ответом; в демо ответ клиента даёт кнопка справа.'; doneBtn='Отозвать'; onDone=()=>set(r.id,null);
+        doneBtn2='Клиент согласился'; onDone2=()=>{ set(r.id,{st:'agreed',due:d.due}); this.fire('Клиент согласился на срок '+d.due.slice(0,5)+': заявку можно принять','check_circle'); }; }
       return { id:r.id, meta:'получена '+r.at+' · '+r.channel, route:rq.from+' → '+rq.to, client:rq.client.label, cargo:rq.cargo.label,
         dots:rq.legs.map((x,i)=>{ const T=this.LEGT[x.t], out=x.leg.out; return {link:i>0, icon:T.icon, cls:'ms leg-dot', title:x.leg.title+' · '+(out?'подрядчик':E[x.leg.ent].name), fg:out?'#8a8d86':T.c, bg:out?'transparent':T.bg, b:out?'#d7d1c5':T.b}; }),
         chainText:n+' '+this.plural(n,'плечо','плеча','плеч')+' · '+rq.ents+' '+this.plural(rq.ents,'юрлицо','юрлица','юрлиц')+(outs.length?' · подрядчиков: '+outs.length:''),
         rev:this.kzt(rq.rev), margin:this.kzt(rq.margin), marginCls:rq.margin<0?'margin-neg':'margin-pos', pct:this.pct(rq.margin,rq.rev),
         due:'до '+rq.due, slack:rq.slack<0?rq.slackText:'прогноз '+eta5+' · '+rq.slackText, slackFg:rq.slack<0?'#b13d39':(rq.slack===0?'#a4571c':'#5f655f'),
-        warn, warnCls:'in-warn'+(rq.slack<0||busy.length?' in-warn-amber':''), byText:'Ответить клиенту до '+r.by,
-        cls:'in-card'+(d?' in-card-done':''), waiting:!d, done:!!d, chip, chipLabel, doneText, doneBtn, onDone,
+        warn:(it.agreed?'Клиент согласился на срок '+it.agreed.slice(0,5)+'. ':'')+warn, warnCls:'in-warn'+(rq.slack<0||busy.length?' in-warn-amber':''), byText:'Ответить клиенту до '+r.by,
+        cls:'in-card'+(d?' in-card-done':''), waiting:!d, done:!!d, chip, chipLabel, doneText, doneBtn, onDone, doneBtn2, onDone2, hasDone2:!!doneBtn2,
         asking:!d&&s.inAsk===r.id, onAsk:()=>this.setState({inAsk:s.inAsk===r.id?'':r.id}),
         reasons:this.IN_WHY.map((why,i)=>({label:why, cls:'button in-why'+((rq.slack<0?0:(busy.length?1:-1))===i?' button-ink':''), onPick:()=>{ set(r.id,{st:'no',why}); this.fire('Заявка '+r.id+' отклонена, клиенту ушёл отказ','block'); }})),
         hasCounter:!d&&rq.slack<0, canAccept:!d&&rq.slack>=0, counterLabel:'Предложить срок '+auto5, onCounter:()=>{ set(r.id,{st:'counter',due:it.auto}); this.fire('Клиенту ушло встречное предложение: срок '+auto5,'schedule_send'); },
